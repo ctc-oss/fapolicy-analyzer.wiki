@@ -1,2 +1,13 @@
 Development resources
 ===
+
+
+
+
+## Common errors
+Tracking non-trivial things that have been encountered but not tracked by an issue.
+
+### Python bindings
+- "dynamic module does not define module export function"
+  - package and module name mismatch
+  - https://stackoverflow.com/a/57214688
