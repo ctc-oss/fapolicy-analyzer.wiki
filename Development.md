@@ -1,8 +1,9 @@
 Development resources
 ===
+Various development resources.
 
-
-
+### Project layout
+- inspired by [ripgrep](https://github.com/BurntSushi/ripgrep)
 
 ## Common errors
 Tracking non-trivial things that have been encountered but not tracked by an issue.
