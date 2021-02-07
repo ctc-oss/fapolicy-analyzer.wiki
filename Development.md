@@ -2,9 +2,6 @@ Development resources
 ===
 Various development resources.
 
-### Project layout
-- inspired by [ripgrep](https://github.com/BurntSushi/ripgrep)
-
 ## Python GTK+ 3 with Glade
 - [glade schema directory](ui/glade)
 - https://python-gtk-3-tutorial.readthedocs.io/en/latest/builder.html
