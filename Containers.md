@@ -6,4 +6,4 @@ From the root of the repo do a
 
 
 ### published images
-- ctcoss/fapolicy-analyzer:latest
+- `ctcoss/fapolicy-analyzer:latest`
