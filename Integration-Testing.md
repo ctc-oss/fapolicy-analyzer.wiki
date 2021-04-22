@@ -40,3 +40,9 @@ Requirements
 
 - Roll this into a reusable library that contains the docker build and bats scripts and helpers
 - Investigating modifications to fapolicyd to allow rootless containers to run with `cap-add` rather than as privileged
+
+### Reference
+- Bats https://github.com/bats-core/bats-core
+- Podman https://podman.io/
+- https://ortiz.sh/linux/2020/01/11/FANOTIFY-DOCKER.html
+- https://blog.yadutaf.fr/2015/04/25/how-i-shrunk-a-docker-image-by-98-8-featuring-fanotify/
