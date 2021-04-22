@@ -22,7 +22,7 @@ setup() {
 
 1. `setup` sets up the environment for each test.
   - tests run in a Podman container using image `ctcoss/fapolicyd`
-  - the file `simple.rules` from the integration testing etc directory is installed in the container as `/etc/fapolicyd/fapolicyd.rules`
+  - `simple.rules` from the integration testing etc directory is installed in the container as `/etc/fapolicyd/fapolicyd.rules`
   - a sample script from the integration testing bin directory is copied into a volume
   - for demonstration purposes the volume is mounted as `/allow` and `/deny`
 2. In the deny test the script under the /deny volume is called and fapolicyd rejects the execution
