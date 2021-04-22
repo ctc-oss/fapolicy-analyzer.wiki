@@ -1,5 +1,6 @@
 We support integration tests running on Travis CI using a stack consisting of containerized fapolicyd, Podman, and Bats.
 
+### A basic example
 A basic test file looks like this ([basic_fapolicy.bats](https://github.com/ctc-oss/fapolicy-analyzer/blob/master/tests/bats/basic_fapolicyd.bats)).
 
 ```bash
@@ -28,7 +29,49 @@ setup() {
 2. In the deny test the script under the /deny volume is called and fapolicyd rejects the execution
 3. In the allow test the script is again called but from the /allow volume, this time fapolicyd allows the execution
 
-This works because fanotify events are propagated for volume directories.
+
+### A slightly more complex example
+This example demonstrates updating the trust database and restarting fapolicyd all while validating the expected output of each step.
+
+```bash
+setup() {
+  load "helper/podman"
+  setup_with_rules ctcoss/fapolicy-analyzer trust.rules
+  add bin/simple.sh
+}
+
+@test "trust: add" {
+  # initially denied :thumbs_down:
+  run in_container /deny/simple.sh
+  assert_output --partial "permission denied"
+
+  # trust the script
+  run in_container python3 examples/add_trust.py /deny/simple.sh
+  assert_output --partial "applying"
+  assert_output --partial "signaling"
+
+  # give fapolicyd a second to update
+  sleep 1
+
+  # check the db for the script
+  run in_container python3 examples/show_ancillary.py
+  assert_output --partial "/deny/simple.sh"
+
+  # now its runs :thumbs_up:
+  run in_container /deny/simple.sh
+  assert_output "OK"
+}
+```
+
+1. Again the `setup` function prepares the environment for the unit test
+  - this time using our image with fapolicy tools installed.
+  - we use a different set of rules for this test that consults the trust database
+2. The test begins by trying to execute an untrusted script, which is denied as expected
+3. Using the fapolicy library we add the script to the trust database, verifying the expected output
+4. Pause a second, the fapolicyd update signal is not a blocking operation (yet)
+5. Verify that the trust entry for the script has been added to the fapolicyd lmdb trust database
+6. Execute the previously untrusted script, this time it completes successfully as verified by the output
+
 
 Requirements
 - Privileged container
@@ -37,7 +80,8 @@ Requirements
 
 
 ### Future
-
+- Parse useful messages from the fapolicy log to declare in tests
+  - eg. `wait_for_update` to parse the trust database updated message so that the test execution blocks until received
 - Roll this into a reusable library that contains the docker build and bats scripts and helpers
 - Investigating modifications to fapolicyd to allow rootless containers to run with `cap-add` rather than as privileged
 
