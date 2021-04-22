@@ -1,5 +1,12 @@
 We support integration tests running on Travis CI using a stack consisting of containerized fapolicyd, Podman, and Bats.
 
+The examples shown below are in our CI process and currently run on every pull request and on every commit to master.
+
+The same tests run locally on your development machine or in your CI process in the cloud.
+
+The current integration testing suite (a whopping three tests) runs in ~90 seconds on Travis CI.
+
+
 ### A basic example
 A basic test file looks like this ([basic_fapolicy.bats](https://github.com/ctc-oss/fapolicy-analyzer/blob/master/tests/bats/basic_fapolicyd.bats)).
 
@@ -73,10 +80,11 @@ setup() {
 6. Execute the previously untrusted script, this time it completes successfully as verified by the output
 
 
-Requirements
+### Requirements
+- Podman
 - Privileged container
 - Modifications to volume directories
-- Podman
+- For CI a VM is required, we use Travis CI 
 
 
 ### Future
