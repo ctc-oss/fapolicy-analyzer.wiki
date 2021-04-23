@@ -1,4 +1,4 @@
-We are tracking unique usability improvements we can add for users of fapolicyd via the GUI or extended tooling.
+We are looking for unique usability improvements we can add for users of fapolicyd via the GUI or extended tooling.
 
 
 ## Do you want to keep these changes dialog
