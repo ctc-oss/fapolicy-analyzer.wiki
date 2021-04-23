@@ -8,7 +8,7 @@ The current integration testing suite (a whopping three tests) runs in ~90 secon
 
 ### tl;dr;
 
-We are running fapolicyd from a container using Podman running on a host kernel with fanotify.  Any directory that is volumed in from the host system can be written from the container and the containerized fapolicyd will pick up the events and do what it does.  We add in some conveniences to make tests look pretty and easier to setup, define, and run.
+We are running fapolicyd in a container, using Podman, from a host machine that has a kernel with appropriate fanotify support.  Any directory that is volumed in from the host system can be written from the container and the containerized fapolicyd will pick up the events and do what it does.  We add in some conveniences to make tests look pretty and easier to setup, define, and run.
 
 
 ### A basic example
