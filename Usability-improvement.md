@@ -16,6 +16,6 @@ How about a capability that acts like the tried and true video settings dialog
   - start fapolicyd service
 2. Accepting the changes in UI cancels the thread
 
-https://github.com/ctc-oss/fapolicy-analyzer/issues/13
+https://github.com/ctc-oss/fapolicy-analyzer/issues/13  
 https://github.com/ctc-oss/fapolicy-analyzer/issues/50
 
