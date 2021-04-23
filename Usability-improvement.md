@@ -12,9 +12,9 @@ How about a capability that acts like the tried and true video settings dialog
 
 ### flow
 1. Spawn a thread with a delay that will
-  - stop fapolicyd service
-  - rollback previous version of fapolicyd config
-  - start fapolicyd service
+    - stop fapolicyd service
+    - rollback previous version of fapolicyd config
+    - start fapolicyd service
 2. Accepting the changes in UI cancels the thread
 
 https://github.com/ctc-oss/fapolicy-analyzer/issues/13  
