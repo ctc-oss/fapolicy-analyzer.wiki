@@ -96,5 +96,6 @@ setup() {
 ### Reference
 - Bats https://github.com/bats-core/bats-core
 - Podman https://podman.io/
+- https://github.com/jw3/example-fapolicyd-integration-tests
 - https://ortiz.sh/linux/2020/01/11/FANOTIFY-DOCKER.html
 - https://blog.yadutaf.fr/2015/04/25/how-i-shrunk-a-docker-image-by-98-8-featuring-fanotify/
