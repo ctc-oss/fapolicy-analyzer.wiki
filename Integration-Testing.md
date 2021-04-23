@@ -1,14 +1,10 @@
-We support integration tests running on Travis CI using a stack consisting of containerized fapolicyd, Podman, and Bats.
+We support integration tests running on Travis CI using a stack consisting of containerized fapolicyd, Podman, and Bats.  The same tests run locally on your development machine or in your CI process in the cloud.  The current integration testing suite (a whopping three tests) runs in ~90 seconds on Travis CI.
 
 The examples shown below are in our CI process and currently run on every pull request and on every commit to master.
 
-The same tests run locally on your development machine or in your CI process in the cloud.
-
-The current integration testing suite (a whopping three tests) runs in ~90 seconds on Travis CI.
-
 ### tl;dr;
 
-We are running fapolicyd in a container, using Podman, from a host machine that has a kernel with appropriate fanotify support.  Any directory that is volumed in from the host system can be written from the container and the containerized fapolicyd will pick up the events and do what it does.  We add in some conveniences to make tests look pretty and easier to setup, define, and run.
+We are running fapolicyd in a container, using Podman, from a host machine that has a kernel with appropriate fanotify support.  Any directory that is volumed in from the host system can be written from the container and the containerized fapolicyd will pick up the events and do what it does.  We add in some conveniences to make tests look pretty and easier to setup, define, and run.  We use Travis for cloud CI because we need a VM, other services may also provide this but GitHub Actions does not. 
 
 
 ### A basic example
