@@ -10,6 +10,7 @@ How about a capability that acts like the tried and true video settings dialog
 
 ![](https://img.wonderhowto.com/img/original/80/28/63561589562263/0/635615895622638028.jpg)
 
+### flow
 1. Spawn a thread with a delay that will
   - stop fapolicyd service
   - rollback previous version of fapolicyd config
