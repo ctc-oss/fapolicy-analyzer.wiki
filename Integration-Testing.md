@@ -6,6 +6,10 @@ The same tests run locally on your development machine or in your CI process in 
 
 The current integration testing suite (a whopping three tests) runs in ~90 seconds on Travis CI.
 
+### tl;dr;
+
+We are running fapolicyd from a container using Podman running on a host kernel with fanotify.  Any directory that is volumed in from the host system can be written from the container and the containerized fapolicyd will pick up the events and do what it does.  We add in some conveniences to make tests look pretty and easier to setup, define, and run.
+
 
 ### A basic example
 A basic test file looks like this ([basic_fapolicy.bats](https://github.com/ctc-oss/fapolicy-analyzer/blob/master/tests/bats/basic_fapolicyd.bats)).
