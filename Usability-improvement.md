@@ -1,4 +1,6 @@
-Having a GUI tool can facilitate some unique usability improvements for fapolicyd.  We will track the interesting ones here.
+Having a GUI tool can facilitate some unique usability improvements for fapolicyd.
+
+We will track some interesting ones here.
 
 ## Do you want to keep these changes dialog
 
@@ -14,4 +16,6 @@ How about a capability that acts like the tried and true video settings dialog
   - start fapolicyd service
 2. Accepting the changes in UI cancels the thread
 
+https://github.com/ctc-oss/fapolicy-analyzer/issues/13
+https://github.com/ctc-oss/fapolicy-analyzer/issues/50
 
