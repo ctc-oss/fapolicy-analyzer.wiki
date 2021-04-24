@@ -5,3 +5,5 @@ See the [Getting started](https://github.com/ctc-oss/fapolicy-analyzer/wiki/Gett
 See the [Discussions](https://github.com/ctc-oss/fapolicy-analyzer/discussions) to start a conversation.
 
 See the [Issues](https://github.com/ctc-oss/fapolicy-analyzer/issues) to suggest a feature or report a bug.
+
+See the [Contributing](https://github.com/ctc-oss/fapolicy-analyzer/blob/master/README.md) guidelines to start contributing to the project. 
