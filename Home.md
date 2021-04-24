@@ -6,4 +6,4 @@ See the [Discussions](https://github.com/ctc-oss/fapolicy-analyzer/discussions) 
 
 See the [Issues](https://github.com/ctc-oss/fapolicy-analyzer/issues) to suggest a feature or report a bug.
 
-See the [Contributing](https://github.com/ctc-oss/fapolicy-analyzer/blob/master/README.md) guidelines to start contributing to the project. 
+See the [Contributing](https://github.com/ctc-oss/fapolicy-analyzer/blob/master/CONTRIBUTING.md) guidelines to start contributing to the project. (todo #110)
