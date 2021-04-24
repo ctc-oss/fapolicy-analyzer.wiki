@@ -45,9 +45,6 @@ or a specific test
 bats tests/bats/basic_trust.bats
 ```
 
-
-```
-
 ## The fastest demo
 
 Start a container
