@@ -21,6 +21,6 @@ In the workflow `github.ref` is checked against these patterns:
 | Condition | Regex | Position |
 |-----------|:-----:|----------|
 |create release|`refs/tags/v*`| starts with |
-|is prerelease|'refs/tags/v0'| starts with |
-|is prerelease|'rc'| contains |
+|is prerelease|`refs/tags/v0`| starts with |
+|is prerelease|`rc`| contains |
 
