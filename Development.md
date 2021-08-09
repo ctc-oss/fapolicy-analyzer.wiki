@@ -11,3 +11,11 @@ Various development resources.
 - [python bindings directory](py)
 - https://github.com/PyO3/pyo3
 - https://github.com/PyO3/setuptools-rust
+
+## Environment setup
+
+### Ubuntu 20.04
+```
+apt install -y python3.9 python3.9-dev
+pipenv --python 3.9
+```
