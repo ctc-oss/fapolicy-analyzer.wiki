@@ -24,3 +24,17 @@ In the workflow `github.ref` is checked against these patterns:
 |is prerelease|`refs/tags/v0`| starts with |
 |is prerelease|`rc`| contains |
 
+## Creating tags
+
+Tags should only be created on a release branch, never in master.
+
+For example for v0.2.0
+
+1. Create release branch
+2. Update versions and other static settings for the release 
+3. Commit
+4. Tag v0.2.0-rc1
+5. Continue to develop and tag RCs
+6. Tag v0.2.0
+7. Delete branch
+8. Patches to v0.2.0 can be branched from the previous tag, updated, tagged, deleted.
