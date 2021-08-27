@@ -30,7 +30,7 @@ sudo dnf install -y python3-venv python3-wheel
 sudo dnf install -y gcc zlib-devel bzip2 bzip2-devel readline-devel \
   sqlite sqlite-devel openssl-devel tk-devel git python3-cairo-devel \
   cairo-gobject-devel gobject-introspection-devel
-sudo dnf dbus-devel
+sudo dnf install dbus-devel
 ```
 With above installed, I successfully set up my virtual enviroment, built the bindings, and ran the utility with the standard command sequence:
 ```
