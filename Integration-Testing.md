@@ -1,4 +1,4 @@
-We support integration tests running on Travis CI using a stack consisting of containerized fapolicyd, Podman, and Bats.  The same tests run locally on your development machine or in your CI process in the cloud.  The current integration testing suite (a whopping three tests) runs in ~90 seconds on Travis CI.
+We support integration tests running on Travis CI using a stack consisting of containerized fapolicyd, Podman, and Bats.  The same tests run locally on your development machine or in your CI process in the cloud.  The current integration testing suite (three tests) runs in ~90 seconds on Travis CI.
 
 The examples shown below are in our CI process and currently run on every pull request and on every commit to master.
 
