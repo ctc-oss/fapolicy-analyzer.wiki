@@ -10,11 +10,11 @@ What is known:
 ## Observations ##
 On a Fedora 34 x86_64 VM w/o an active fapolicy-policy development environment, fapolicy-analyzer was installed via dnf using the 0.2 release rpm from https://github.com/ctc-oss/fapolicy-analyzer/. The as shipped, installed executable /usr/sbin/fapolicy-analyzer is a wrapper script:
 
-> `
+>
 > #!/usr/bin/bash
 > 
 > python3 -m fapolicy_analyzer.ui
->`
+>
 
 This script was edited in-place, modifying the polkit commands, environment variables, the invoked program, and executed in a number of local and remote scenarios:
 ### As shipped, /usr/sbin/fapolicy-analyzer wrapper script ###
@@ -54,16 +54,16 @@ Both local and remote ssh invocations worked correctly and as expected.
 
 After successful authentication, both local and remote ssh executions responded with:
 
-> `
-> $ fapolicy-analyzer
-> ==== AUTHENTICATING FOR org.freedesktop.policykit.exec ====
-> Authentication is needed to run '/usr/bin/xeyes' as the super user
-> Authenticating as: Thomas Archambault (toma)
-> Password: 
-> ==== AUTHENTICATION COMPLETE ====
-> Error: Can't open display: 
-> $
-> `
+> 
+> $ fapolicy-analyzer  
+> ==== AUTHENTICATING FOR org.freedesktop.policykit.exec ====  
+> Authentication is needed to run '/usr/bin/xeyes' as the super user  
+> Authenticating as: Thomas Archambault (toma)  
+> Password:   
+> ==== AUTHENTICATION COMPLETE ====  
+> Error: Can't open display:   
+> $  
+>  
 
 #### Using pkexec to invoke a simple GUI application with the DISPLAY and XAUTH env variables ####
 Here the contents of /usr/sbin/fapolicy-analyzer is modified to:
@@ -72,9 +72,11 @@ Here the contents of /usr/sbin/fapolicy-analyzer is modified to:
 > pkttyagent --process $$ & pkexec  --disable-internal-agent env DISPLAY=$DISPLAY XAUTHORITY=$XAUTHORITY xeyes
 > `
 
-The local run was successful. The remote ssh run however resulted in X11 configuration issues:
+The local run was successful. 
 
-> `
+The remote ssh run however resulted in X11 configuration issues:
+
+> 
 > $ fapolicy-analyzer  
 > ==== AUTHENTICATING FOR org.freedesktop.policykit.exec ====  
 > Authentication is needed to run '/usr/bin/env' as the super user  
@@ -84,4 +86,4 @@ The local run was successful. The remote ssh run however resulted in X11 configu
 > X11 connection rejected because of wrong authentication.  
 > Error: Can't open display: localhost:10.0  
 > $  
-> ` 
+> 
