@@ -26,9 +26,11 @@ This configuration represents the normal user scenario (where the user does not 
 > WARN: fapolicyd trust db was not found
 >`
 
+* ssh -X from VM host: Application executed correctly but on remote display, i.e. DISPLAY was not forwarded. As above, and as expected the fapolicyd database could not be accessed with the same WARN message.
+
 ### The shipped script w/the user in the fapolicyd group ###
 This configuration (the user has filesystem permission to access the fapolicyd database at /usr/lib/fapolicyd/) was to eliminate the filesystem permissions.
 * Local: Good, works as expected.
-* ssh -X from VM host: Application executed correct by on remote display, i.e. DISPLAY was not forwarded.
+* ssh -X from VM host: Application executed correctly but on remote display, i.e. DISPLAY was not forwarded.
   * In a related test: Swapped out the python3 -m fapolicy-analyzer.ui command for xeyes. Both local and remote ssh invocations ran correctly and as expected, consequently basic X11 forwarding via ssh -X is assumed good.
  
