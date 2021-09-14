@@ -14,7 +14,7 @@ Various development resources.
 
 ## Development Notes ##
 Task and issue specific observations and notes.
-- [polkit Integration]
+- [polkit Integration](fapa_polkit_integration)
 
 ## Environment setup
 
