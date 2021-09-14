@@ -18,5 +18,5 @@ This script was edited in-place, modifying the polkit commands, environment vari
 ### The shipped script w/the user in the fapolicyd group ###
 * Local: Good, works as expected.
 * ssh -X from VM host: Application executed correct by on remote display, i.e. DISPLAY was not forwarded.
-** As a related test: Swapped out the python3 -m fapolicy-analyzer.ui command for xeyes. Both local and remote ssh invocations ran correctly and as expected, consequently basic X11 forwarding via ssh -X is assumed good.
+* In a related test: Swapped out the python3 -m fapolicy-analyzer.ui command for xeyes. Both local and remote ssh invocations ran correctly and as expected, consequently basic X11 forwarding via ssh -X is assumed good.
  
