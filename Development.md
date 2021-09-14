@@ -12,6 +12,10 @@ Various development resources.
 - https://github.com/PyO3/pyo3
 - https://github.com/PyO3/setuptools-rust
 
+## Development Notes ##
+Task and issue specific observations and notes.
+- [polkit Integration]
+
 ## Environment setup
 
 ### Ubuntu 20.04
