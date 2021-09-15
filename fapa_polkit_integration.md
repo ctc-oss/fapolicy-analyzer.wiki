@@ -60,12 +60,12 @@ Killing the polkitd process with sudo killall polkitd or restarting the system s
 #### polkit-gnome-authentication-agent-1 ####
 The libpolkit-agent-1 of the framework in Ubuntu is implemented by the polkit-gnome-authentication-agent-1 process. It is autostarted on the desktop thanks to the following file: /etc/xdg/autostart/polkit-gnome-authentication-agent-1.desktop This could be modified in a manner similar to /usr/share/dbus-1/system-services/org.freedesktop.PolicyKit1.service, but a session restart would be required to reflect the changes to the file. A better solution may be to run:
 
-> `
-> killall -q polkit-gnome-authentication-agent-1 ; \\  
-> POLKIT_DEBUG=1 G_MESSAGES_DEBUG=all \\  
-> /usr/lib/policykit-1-gnome/polkit-gnome-authentication-agent-1 2>&1 \\  
+
+> killall -q polkit-gnome-authentication-agent-1 ; \  
+> POLKIT_DEBUG=1 G_MESSAGES_DEBUG=all \  
+> /usr/lib/policykit-1-gnome/polkit-gnome-authentication-agent-1 2>&1 \  
 > \> /tmp/polkit-gnome-authentication-agent-1.log &  
-> `
+
 
 This will stop the polkit-gnome-authentication-agent-1 process (if running) and restart it redirecting all output (including the desired debugging information) to /tmp/polkit-gnome-authentication-agent-1.log. Please note that there is another variable set in this case: POLKIT_DEBUG=1. This enables the full debugging output available in this section of the PolicyKit implementation. 
 
