@@ -7,7 +7,26 @@ What is known:
 * A DBus resident authentication service agent works to provide independent user authentication. I believe there are other IPC channels available for communicating with the polkitd however the vast majority of resources leverage the DBus. 
 * pkexec manipulates the runtime environment for security's sake. This includes the DISPLAY and XAUTHORITY env vars, consequently executing GUI applications over ssh sessions (even those started with the -X and -Y) can require creative configurations.
 
-## Observations ##
+Of course, I'm not particularly happy to see in the manpage for pkexec that GUI applications running over ssh are not supported out of the box. I will continue to scour the manpages for a magic option to automagically handle X11 forwarding and authentication, or the resources that can provide the guidance to enable the basic ssh session usecase:
+
+>        The environment that PROGRAM will run it, will be set to a minimal
+>        known and safe environment in order to avoid injecting code through
+>        LD_LIBRARY_PATH or similar mechanisms. In addition the PKEXEC_UID
+>        environment variable is set to the user id of the process invoking
+>        pkexec. As a result, pkexec will not by default allow you to run X11
+>        applications as another user since the $DISPLAY and $XAUTHORITY
+>        environment variables are not set. These two variables will be retained
+>        if the org.freedesktop.policykit.exec.allow_gui annotation on an action
+>        is set to a nonempty value; this is discouraged, though, and should
+>        only be used for legacy programs.
+
+<TPArchmbault's opinion> And as in the freedesktop.org tradition of ambiguous and nebulous documentation, what constitutes a legacy program and associated constraints is up for discussion. Typically it's all documented somewhere... Somewhere<\opinion> I'm going to attempt to reset the DISPLAY and add X11 cookie handling as described here:
+
+https://www.thegeekdiary.com/how-to-set-x11-forwarding-export-remote-display-for-users-who-switch-accounts-using-sudo/
+
+Up to this point, I have attempted to add an action config file with the above-mentioned  org.freedesktop.policykit.exec.allow_gui annotation set to yes/true w/o success.
+
+## Prototyping and Observations ##
 On a Fedora 34 x86_64 VM w/o an active fapolicy-policy development environment, fapolicy-analyzer was installed via dnf using the 0.2 release rpm from https://github.com/ctc-oss/fapolicy-analyzer/. The as shipped, installed executable /usr/sbin/fapolicy-analyzer is a wrapper script:
 
 >
