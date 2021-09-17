@@ -27,7 +27,7 @@ https://www.thegeekdiary.com/how-to-set-x11-forwarding-export-remote-display-for
 Up to this point, I have attempted to add an action config file with the above-mentioned  org.freedesktop.policykit.exec.allow_gui annotation set to yes/true w/o success.
 
 ### Debugging DBus and PolKit ###
-As I continue to look for the configurations that will allow pkexec to reset the DISPLAY to that handled transparently by ssh, I've run across configurations for increasing the verbosity of the dbus/polkit framework.
+As I continue to look for the configurations that will allow pkexec to reset the DISPLAY to that handled transparently by ssh, I've run across configurations for increasing the verbosity of the dbus/polkit framework. As of today, 17 Sept 2021, I haven't attempted these suggestions yet.
 
 From: https://wiki.kubuntu.org/DebuggingPolicykit
 
