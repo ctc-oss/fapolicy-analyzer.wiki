@@ -28,7 +28,7 @@ Depending on the state of your system in terms of currently installed packages, 
 ```
 curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh
 sudo dnf install -y python-devel # python 3.9.+ is the default
-sudo dnf install -y cairo cairo-devel python3-wheel gcc zlib-devel bzip2 bzip2-devel 
+sudo dnf install -y cairo cairo-devel python3-wheel gcc zlib-devel bzip2 bzip2-devel \
   readline-devel sqlite sqlite-devel openssl-devel tk-devel git python3-cairo-devel \
   cairo-gobject-devel gobject-introspection-devel dbus-devel
 pip install pipenv
