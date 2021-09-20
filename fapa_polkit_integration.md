@@ -6,6 +6,15 @@ What is known:
 * A background daemon, polkitd is the ultimate arbiter for allowing/denying operations.
 * A DBus resident authentication service agent works to provide independent user authentication. I believe there are other IPC channels available for communicating with the polkitd however the vast majority of resources leverage the DBus. 
 * pkexec manipulates the runtime environment for security's sake. This includes the DISPLAY and XAUTHORITY env vars, consequently executing GUI applications over ssh sessions (even those started with the -X and -Y) can require creative configurations.
+    - pkexec env:  
+      `SHELL=/bin/bash`  
+      `LANG=en_US.UTF-8`  
+      `TERM=xterm-256color`  
+      `PATH=/usr/sbin:/usr/bin:/sbin:/bin:/root/bin`  
+      `LOGNAME=root`  
+      `USER=root`  
+      `HOME=/root`  
+      `PKEXEC_UID=1000`
 
 Of course, I'm not particularly happy to see in the manpage for pkexec that GUI applications running over ssh are not supported out of the box. I will continue to scour the manpages for a magic option to automagically handle X11 forwarding and authentication, or the resources that can provide the guidance to enable the basic ssh session usecase:
 
