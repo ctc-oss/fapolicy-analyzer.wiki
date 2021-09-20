@@ -31,7 +31,7 @@ sudo dnf install -y python-devel # python 3.9.+ is the default
 sudo dnf install -y cairo cairo-devel python3-wheel gcc zlib-devel bzip2 bzip2-devel \
   readline-devel sqlite sqlite-devel openssl-devel tk-devel git python3-cairo-devel \
   cairo-gobject-devel gobject-introspection-devel dbus-devel
-pip install pipenv
+pip install pipenv --user
 ```
 With above installed, I successfully set up my virtual enviroment, built the bindings, and ran the utility from the top-level repository directory with the standard command sequence:
 ```
