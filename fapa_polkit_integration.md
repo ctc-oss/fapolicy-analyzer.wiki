@@ -20,7 +20,7 @@ Of course, I'm not particularly happy to see in the manpage for pkexec that GUI 
 >        is set to a nonempty value; this is discouraged, though, and should
 >        only be used for legacy programs.
 
-<TPArchmbault's opinion> And as in the freedesktop.org tradition of ambiguous and nebulous documentation, what constitutes a legacy program and associated constraints is up for discussion. Typically it's all documented somewhere... Somewhere<\opinion> I'm going to attempt to reset the DISPLAY and add X11 cookie handling as described here:
+Nonetheless, I'm going to attempt to reset the DISPLAY and add X11 cookie handling as described here:
 
 https://www.thegeekdiary.com/how-to-set-x11-forwarding-export-remote-display-for-users-who-switch-accounts-using-sudo/
 
