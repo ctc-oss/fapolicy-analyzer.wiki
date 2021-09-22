@@ -38,5 +38,5 @@ With above installed, I successfully set up my virtual enviroment, built the bin
 pipenv install --dev
 pipenv shell
 python setup.py develop
-python -m fapolicy-analyzer.ui
+python -m fapolicy_analyzer.ui
 ```
