@@ -4,7 +4,9 @@ polkit (the former policykit project) is a freedesktop.org project that provides
 
 What is known:
 * A background daemon, polkitd is the ultimate arbiter for allowing/denying operations.
-* A DBus resident authentication service agent works to provide independent user authentication. I believe there are other IPC channels available for communicating with the polkitd however the vast majority of resources leverage the DBus. 
+* A DBus resident authentication service agent works to provide independent user authentication. I believe there are other IPC channels available for communicating with the polkitd however the vast majority of resources leverage the DBus.
+    - Applications started from the Gnome Desktop can expect an existing dbus authentication agent to be running.
+    - Remote ssh session applications can not assume an agent. Although pkexec is documented to invoke pkttyagent to serve that function, there appears to be a bug in some versions.
 * pkexec manipulates the runtime environment for security's sake. This includes the DISPLAY and XAUTHORITY env vars, consequently executing GUI applications over ssh sessions (even those started with the -X and -Y) can require creative configurations.
     - pkexec env:  
       `SHELL=/bin/bash`  
@@ -33,7 +35,7 @@ Nonetheless, I'm going to attempt to reset the DISPLAY and add X11 cookie handli
 
 https://www.thegeekdiary.com/how-to-set-x11-forwarding-export-remote-display-for-users-who-switch-accounts-using-sudo/
 
-Up to this point, I have attempted to add an action config file with the above-mentioned  org.freedesktop.policykit.exec.allow_gui annotation set to yes/true w/o success.
+I have determined that an action config file with the above-mentioned  org.freedesktop.policykit.exec.allow_gui annotation set to yes/true is not required in order to use pkexec.
 
 ### Debugging DBus and PolKit ###
 As I continue to look for the configurations that will allow pkexec to reset the DISPLAY to that handled transparently by ssh, I've run across configurations for increasing the verbosity of the dbus/polkit framework. As of today, 17 Sept 2021, I haven't attempted these suggestions yet.
