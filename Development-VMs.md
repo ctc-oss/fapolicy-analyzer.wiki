@@ -24,7 +24,7 @@ The VMs are using a host-side persisted shared folder called `.shared` that resi
 
 ## Rebuilding
 
-From the top of the repo:
+From the top of the repo in the VM:
 
 ```{shell}
 pipenv install --dev
@@ -33,7 +33,7 @@ pipenv run python setup.py develop
 
 ## Running the fapolicy_analyzer UI
 
-From the top of the repo:
+From the top of the repo in the VM:
 
 ```{shell}
 pipenv run python -m fapolicy_analyzer.ui
