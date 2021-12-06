@@ -33,7 +33,19 @@ sudo dnf install -y cairo cairo-devel python3-wheel gcc zlib-devel bzip2 bzip2-d
   cairo-gobject-devel gobject-introspection-devel dbus-devel
 pip install pipenv --user
 ```
-With above installed, I successfully set up my virtual enviroment, built the bindings, and ran the utility from the top-level repository directory with the standard command sequence:
+Install the `fapolicyd` daemon and add your non-root development user to the fapolicyd group. You won't be able to deploy your trust changes nor start or stop the daemon directly, but the application will run. The daemon will need to be executed at least once to create 
+```
+sudo dnf install fapolicyd
+sudo usermod -a -G fapolicyd development_user
+
+# Set the fapolicyd daemon to run in permissive mode. Modify /usr/lib/systemd/system/fapolicyd.service:
+# ExecStart=/usr/sbin/fapolicyd --permissive
+sudo <your choice of editor> /usr/lib/systemd/system/fapolicyd.service
+
+# Start the daemon
+sudo systemctl start fapolicyd.service
+```
+With the above installed, I successfully set up my virtual environment, built the bindings, and ran the utility from the top-level repository directory with the standard command sequence:
 ```
 pipenv install --dev
 pipenv shell
