@@ -38,4 +38,6 @@ From the top of the repo in the VM:
 ```{shell}
 pipenv run python -m fapolicy_analyzer.ui
 ```
+## Vagrant Demo Scenarios
+The current vagrant/ansible scripting runs a vagrant VM instance through a number of user scenarios that generate fapolicyd events that are captured within the logs.
 
