@@ -38,6 +38,64 @@ From the top of the repo in the VM:
 ```{shell}
 pipenv run python -m fapolicy_analyzer.ui
 ```
-## Vagrant Demo Scenarios
-The current vagrant/ansible scripting runs a vagrant VM instance through a number of user scenarios that generate fapolicyd events that are captured within the logs.
+## Vagrant Automated Demo Installation and Event Generation Scenarios
+The current vagrant/ansible scripting runs a vagrant VM instance through a number of user scenarios that generate fapolicyd events that are captured within the logs. (The ansible playbooks are located under `fapolicy-analyzer/scripts/demo/`)
 
+The following is a summary of the automated demo set-up and event generation.
+
+### Prepare Systems, Users, Groups
+* Configure OS platforms
+* Create users and groups; populate groups: 
+  - Groups:
+    * accountant
+    * developer
+    * sysadmin
+  - Users (all are in 'user' group)
+    - bob
+    - alice
+    - carol
+    - dave (developer group)
+    - eve
+    - mallory
+    - trudy (sysadmin group)
+
+### fapolicyd installation and configuration
+* Basic install, customized config, rules, trust
+* Start the daemon
+
+### Modify the filesystem
+* Create and populate the /demo directory with a copy of the 'ls' executable, renamed as my-ls.
+* Download and install untrusted statically linked functional replacement executables for:
+  - /usr/bin/du (dust -> du)
+  - /usr/bin/cat (bat -> cat)
+  - /demo/my-echo (printr -> echo functional equivalent)
+  - /usr/bin/grep (rg -> grep)
+* Copy files into the filesystem independent of an rpm installation i.e. they are not in the system trust database.
+  - /tmp/fapolicyd-readme.md
+  - /usr/local/bin/dbadmin.py
+* User 'dave' of the 'developer' group performs a user local installation of the rust tool suite.
+
+### Simulate user workflows to generate fapolicyd events
+* The users alice, carol, eve, trudy, (if fapd is executing, unsuccessfully) attempt to execute the untrusted 'du' command, `du /tmp`
+* The users alice, carol, mallory, trudy, successfully execute:
+```
+$ ls /tmp
+$ df -h
+$ which nano
+```
+* Similarly, the full user set of  alice, bob, carol, dave, eve, mallory, trudy, (if fapd is executing, unsuccessfully) attempt to execute:
+```
+$ echo foo | grep foo
+```
+which is denied because the `grep` command has been replaced and is untrusted or there is a cksum discrepancy.
+* The regular user, 'alice' will repeatedly invoke the replaced /usr/bin/du command with a number of arguments. Note that all arguments are fully trusted except for /usr/bin/grep which has been replaced with a statically linked binary.
+  - /sbin/tcpdump
+  - /usr/bin/bash
+  - /usr/bin/curl
+  - /usr/bin/firefox
+  - /usr/bin/gcc
+  - /usr/bin/grep
+  - /usr/bin/python
+* User 'alice' executes the untrusted /usr/local/bin/dbadmin.py
+* User 'dave' attempts to execute his user installed rust compiler, /home/dave/.cargo/bin/rustc.
+* Finally fapolicyd events are extracted for the journalctl log and saved as `/home/vagrant/events-1.txt`
