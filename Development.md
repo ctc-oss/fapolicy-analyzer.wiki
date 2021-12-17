@@ -52,3 +52,18 @@ pipenv shell
 python setup.py develop
 python -m fapolicy_analyzer.ui
 ```
+## Profiling in the Development Environment
+Python has a couple of profiler modules available, `cProfile` and `profile`, which can be used to easily capture profiling data. Analysis is another story...
+
+Just start the fapolicy-analyzer.ui module as an argument to either of the above profilers:
+```
+(fapolicy-analyzer) [toma@fc34-dev fapolicy-analyzer]$ python -m cProfile -o cProf.fapa.out -m fapolicy_analyzer.ui
+```
+The profiler's '-o FILE' option specifies the output data file, otherwise upon termination an alphabetically sorted function list with runtime data will be displayed on stdout, which is probably not what you had in mind. But by specifying the output data file, you've got the data file in hand, and now have the option to sort and query it as desired, e.g.
+```
+$ python
+>>> import pstats
+>>> p = pstats.Stats('cProf.fapa.out')
+>>> p.sort_stats('cumulative').print_stats(10)
+```
+Check out the version specific documentation at https://docs.python.org/3/library/profile.html to learn more about sorting and display options.
