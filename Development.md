@@ -45,7 +45,7 @@ sudo <your choice of editor> /usr/lib/systemd/system/fapolicyd.service
 # Start the daemon
 sudo systemctl start fapolicyd.service
 ```
-### Starting the virtual environment
+### Starting the virtual environment and fapolicy-analyzer
 A make based command driver has been added to the project which provides a set of targets to invoke common development tasks. To install required python packages, build the bindings, and start the virtual environment execute the following:
 ```
 make shell
@@ -61,6 +61,34 @@ The application can then be invoked with the following:
 ```
 python -m fapolicy_analyzer.ui
 ```
+## The make command driver
+There are a number of make targets to kick-off common development tasks. Invoking make without a command-line target will list the higher level targets with a short summary:
+
+```{shell}
+$ make
+
+  Usage: make [target]
+
+       fapolicy-analyzer - High level common operation targets
+
+     list     - Display common development targets
+     shell    - Install deps, build bindings, start venv shell
+     run      - Execute the fapolicy-analyzer
+     test     - Execute all unit-tests
+     lint     - Execute source code linting tools
+     format   - Execute source code formatting
+     check    - Perform pre-git push tests and formatting
+     list-all - Display all targets
+
+     Note: Options can be passed to fapolicy-analyzer by
+           setting the OPTIONS environment variable, for example
+             $ OPTIONS='-v' make run
+
+     Note: Errors stop make, ignore them with the '-k' option:
+             $ make -k [target]
+
+```
+
 ## Profiling in the Development Environment
 Python has a couple of profiler modules available, `cProfile` and `profile`, which can be used to easily capture profiling data. Analysis is another story...
 
