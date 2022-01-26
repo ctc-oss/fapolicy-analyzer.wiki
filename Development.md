@@ -45,11 +45,20 @@ sudo <your choice of editor> /usr/lib/systemd/system/fapolicyd.service
 # Start the daemon
 sudo systemctl start fapolicyd.service
 ```
-With the above installed, I successfully set up my virtual environment, built the bindings, and ran the utility from the top-level repository directory with the standard command sequence:
+### Starting the virtual environment
+A make based command driver has been added to the project which provides a set of targets to invoke common development tasks. To install required python packages, build the bindings, and start the virtual environment execute the following:
 ```
+make shell
+```
+which under the hood is executing the following with the `develop` argument to setup.py:
+
+```{shell}
 pipenv install --dev
 pipenv shell
-python setup.py develop
+python3 setup.py [develop | install]
+```
+The application can then be invoked with the following:
+```
 python -m fapolicy_analyzer.ui
 ```
 ## Profiling in the Development Environment
