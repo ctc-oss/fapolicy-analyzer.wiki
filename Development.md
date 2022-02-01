@@ -89,7 +89,7 @@ $ make
 
 ```
 
-## Profiling in the Development Environment
+## Performance Profiling in the Development Environment
 Python has a couple of profiler modules available, `cProfile` and `profile`, which can be used to easily capture profiling data. Analysis is another story...
 
 Just start the fapolicy-analyzer.ui module as an argument to either of the above profilers:
