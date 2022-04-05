@@ -30,7 +30,7 @@ curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh
 sudo dnf install -y python-devel # python 3.9.+ is the default
 sudo dnf install -y cairo cairo-devel python3-wheel gcc zlib-devel bzip2 bzip2-devel \
   readline-devel sqlite sqlite-devel openssl-devel tk-devel git python3-cairo-devel \
-  cairo-gobject-devel gobject-introspection-devel dbus-devel gtksourceview3
+  cairo-gobject-devel gobject-introspection-devel dbus-devel gtksourceview3 Xvfb
 pip install pipenv --user
 ```
 Install the `fapolicyd` daemon and add your non-root development user to the fapolicyd group. You won't be able to deploy your trust changes nor start or stop the daemon directly, but the application will run. The daemon will need to be executed at least once to create 
