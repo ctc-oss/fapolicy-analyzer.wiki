@@ -29,4 +29,5 @@ RPMs will end up in `/tmp` on the host machine.
 
 ### Guidelines
 
-It is important to reference the guidelines here when packaging https://docs.fedoraproject.org/en-US/packaging-guidelines/Python/
+It is important to reference the guidelines here when packaging:
+ - https://docs.fedoraproject.org/en-US/packaging-guidelines/Python/
