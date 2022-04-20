@@ -27,5 +27,6 @@ RPMs will end up in `/tmp` on the host machine.
 
 `docker run --rm -it -v /tmp:/rpms fedora:32 dnf install -y /rpms/fapolicy-analyzer-*.rpm`
 
-### references
-- https://docs.fedoraproject.org/en-US/packaging-guidelines/Python/
+### Guidelines
+
+It is important to reference the guidelines here when packaging https://docs.fedoraproject.org/en-US/packaging-guidelines/Python/
