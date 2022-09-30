@@ -1,6 +1,14 @@
 ## As a user
 
-Download the distribution RPM and install...
+To install from Copr on RHEL 8 or FC >= 37:
+
+```text
+dnf install -y dnf-plugins-core
+dnf copr enable -y ctc-oss/fapolicy-analyzer
+dnf install -y fapolicy-analyzer
+```
+
+You may also download a GitHub release RPM [:point_right:](https://github.com/ctc-oss/fapolicy-analyzer/releases/latest)
 
 
 ## As a developer
