@@ -1,31 +1,32 @@
 Packaging the fapolicy analyzer RPM
 ===
 
-Build an RPM that includes the Rust bindings and the Python dist.  The standard tools for building Python RPMs or Rust RPMs didn't play well with our layout. 
-So what we have is a two stage process of (1) building a bdist wheel and (2) using that wheel to build the RPM. The source RPM includes the wheel as the only source file.
+GitHub CI builds a SRPM first and then performs a `rpmbuild --rebuild` to produce the RPM, both are captured as artifacts in builds and releases.
 
-### how we package
+Build from Rawhide container with Podman
 
-1. build a wheel
-2. use the wheel as the rpm source
-3. install the wheel in the rpm build
-4. capture the python site-install files
+```text
+make -f .copr/Makefile vendor
+podman build -t fapolicy-analyzer:rawhide -f scripts/srpm/Containerfile.fc .
+podman run --rm -it --network=none fapolicy-analyzer:rawhide
+```
 
-### build the builder image
+or from a RHEL container
 
-From the root of the project
+```text
+make -f .copr/Makefile vendor
+podman build -t fapolicy-analyzer:el -f scripts/srpm/Containerfile.el .
+podman run --rm -it --network=none fapolicy-analyzer:el
+```
 
-`docker build -t rpmbuilder -f scripts/rpm/Dockerfile .`
+Both examples produce a disconnected build using an unprivileged user.
 
-### build the rpm in the builder container
 
-`docker run --rm -it -v /tmp:/output rpmbuilder:latest`
+## Fedora Copr
 
-RPMs will end up in `/tmp` on the host machine.
+RPMS for several platforms are also available from Copr
 
-### test installing rpm in a container
-
-`docker run --rm -it -v /tmp:/rpms fedora:32 dnf install -y /rpms/fapolicy-analyzer-*.rpm`
+[![Copr build status](https://copr.fedorainfracloud.org/coprs/ctc-oss/fapolicy-analyzer/package/fapolicy-analyzer/status_image/last_build.png)](https://copr.fedorainfracloud.org/coprs/ctc-oss/fapolicy-analyzer/package/fapolicy-analyzer/)
 
 ### Guidelines
 
