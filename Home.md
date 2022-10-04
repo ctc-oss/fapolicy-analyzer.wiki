@@ -1,6 +1,6 @@
 Welcome to the fapolicy-analyzer wiki!
 
-See the [Getting started](Getting-Started) to get up and running.
+See [Getting started](Getting-Started) to get up and running.
 
 See the [User Guide](User-Guide) for a how-to on using the application.
 
