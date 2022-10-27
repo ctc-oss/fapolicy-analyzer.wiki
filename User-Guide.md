@@ -17,9 +17,18 @@ System trust is sourced from the RPM database on the host machine.  The file loc
 
 Known issue:  large RPM databases can take some time to load on single core machines.  The system trust code does utilize additional cores so there will be a linear drop in loading time as more cores are available.
 
-## File Trust
+From this view you are able to resolve trust issues by adding files with discrepancies to the ancillary trust.
+
+## Ancillary Trust
+
+In addition to the RPM database, fapolicyd can source trust from a text file or collection of text files.  In the GUI we call this trust Ancillary trust.
+
+From this view you are able to add additional files or directories of files that will add to system trust when the files are not know, or override it if the file was already in the rpm db.
+
 
 ## Trust.d support
+
+Ancillary trust currently only supports the single file configuration.  Near term improvements are planned to add support for the trust.d backend.
 
 ---
 
