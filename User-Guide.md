@@ -75,10 +75,20 @@ Send the logs to the Policy Analyzer
 
 ## Configuring a profiler session
 
+The profile execution is configured similarly to a launch profile in an IDE.  Provide the target, args, working directory, and environment variables.  Additionally we support the ability to run as a different user.
+
+There are plans to add group support to the options as well, in a future enhancement.
+
 ## Profiling an application
+
+Known issue:  there is no feedback to indicate the status of the running application during profiling.  This will be addressed in the future by displaying the log output of the target application.
 
 ## Analyzing after profiling
 
+The analyzer can be accessed in two ways
+
+1. Load the fapolicyd log file from the profiling session using the tools load from debug log option.
+2. Click the analyze button on the toolbar once the profiler session has ended.
 
 
 ---
