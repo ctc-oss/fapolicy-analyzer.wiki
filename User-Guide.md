@@ -36,11 +36,29 @@ Ancillary trust currently only supports the single file configuration.  Near ter
 
 ## Rule Editor
 
+The GUI contains a text based rule editor that provides text highlighting and rules.d flattening to improve the rule editing experience.
+
+
+
 ## Rule Viewer
+
+The tree view of rules bridges some gaps in rendering of rules within the text editor.  The ability to provide the flattened rule id and perform mouse operations on specific rules is currently limited to this view.
 
 ## Flattening of rules.d
 
+Within the rules.d directory there may be many files each of which can contain many rules.  Determining the order of rules while editing from one of these files can be difficult due to the limited context while viewing a single file.
+
+The editor provides a convenience of flattening all files within rules.d into a single editing view.  Delimiters are inserted to the text view to allow identification and manipulation of multiple file content from the single text view.
+
 ## File markers
+
+The file delimeters in the editor are referred to as file markers.  These annotate the content of the editor to inform it where to break files when writing to disk.
+
+
+File markers consist of the file name wrapped in square braces
+
+`[01-my.rules]`
+
 
 ---
 
