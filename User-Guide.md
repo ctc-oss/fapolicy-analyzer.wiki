@@ -109,7 +109,20 @@ The analyzer can be accessed in two ways
 
 ## What happens during deployment
 
+Deployment involves applying the current state held within the GUI to disk and having fapolicyd apply it to its state.
+
+To accomplish this we do the following
+
+1. Stop fapolicyd service
+2. Write ancillary trust to disk
+3. Write rules.d to disk
+4. Start fapolicyd service
+
 ## Rolling back a deployment
+
+After deployment is completed the user will be presented with a dialog asking if they want to keep the applied settings.  There is a 30 second count down during which time you may test the system for functionality.  If the dialog does not confirm that the changes should be kept in place the changes made to the hist will rollback to the previous state.
+
+This is intended to be a fail safe in the case where a misconfiguration disables interaction with the host.
 
 ---
 
