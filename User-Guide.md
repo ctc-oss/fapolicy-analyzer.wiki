@@ -5,13 +5,17 @@ File Access Policy Analyzer
 
 ## What is the File Access Policy Analyzer?
 
-This application consists of several GUI tools that support configuration and management of fapolicyd...
+This application consists of several GUI tools that support configuration and management of fapolicyd.
 
 ---
 
 # Trust Administration
 
 ## System Trust
+
+System trust is sourced from the RPM database on the host machine.  The file locations are checked for size and sha256 hash to check for trust status as fapolicyd would.  The GUI highlights the untrusted files in red while trusted are in green.
+
+Known issue:  large RPM databases can take some time to load on single core machines.  The system trust code does utilize additional cores so there will be a linear drop in loading time as more cores are available.
 
 ## File Trust
 
