@@ -15,6 +15,9 @@ This application consists of several GUI tools that support configuration and ma
 
 System trust is sourced from the RPM database on the host machine.  The file locations are checked for size and sha256 hash to check for trust status as fapolicyd would.  The GUI highlights the untrusted files in red while trusted are in green.
 
+![image](https://user-images.githubusercontent.com/1545372/199081748-97a00afb-cf28-4195-89ef-622a60f26575.png)
+
+
 Known issue:  large RPM databases can take some time to load on single core machines.  The system trust code does utilize additional cores so there will be a linear drop in loading time as more cores are available.
 
 From this view you are able to resolve trust issues by adding files with discrepancies to the ancillary trust.
@@ -24,6 +27,8 @@ From this view you are able to resolve trust issues by adding files with discrep
 In addition to the RPM database, fapolicyd can source trust from a text file or collection of text files.  In the GUI we call this trust Ancillary trust.
 
 From this view you are able to add additional files or directories of files that will add to system trust when the files are not know, or override it if the file was already in the rpm db.
+
+![image](https://user-images.githubusercontent.com/1545372/199081663-578249e8-e81a-4407-8225-71e3db2c3bb6.png)
 
 
 ## Trust.d support
@@ -38,11 +43,15 @@ Ancillary trust currently only supports the single file configuration.  Near ter
 
 The GUI contains a text based rule editor that provides text highlighting and rules.d flattening to improve the rule editing experience.
 
+![image](https://user-images.githubusercontent.com/1545372/199081822-e50444a4-fca0-43a1-aa82-bc89f88f3547.png)
 
 
 ## Rule Viewer
 
 The tree view of rules bridges some gaps in rendering of rules within the text editor.  The ability to provide the flattened rule id and perform mouse operations on specific rules is currently limited to this view.
+
+![image](https://user-images.githubusercontent.com/1545372/199081904-8ed77f1f-8ae3-47de-a9b8-365545d238c9.png)
+
 
 ## Flattening of rules.d
 
@@ -63,6 +72,9 @@ File markers consist of the file name wrapped in square braces
 ---
 
 # Policy Profiler
+
+![image](https://user-images.githubusercontent.com/1545372/199082161-c1ff164d-db6d-4cac-80e2-b0f790453e5d.png)
+
 
 ## How the Profiler works
 
@@ -95,6 +107,9 @@ The analyzer can be accessed in two ways
 
 # Policy Analyzer
 
+![image](https://user-images.githubusercontent.com/1545372/199082308-84511035-03c5-4046-bead-9f100e1c8ff0.png)
+
+
 ## Debug logs
 
 ## Syslog
@@ -121,6 +136,9 @@ To accomplish this we do the following
 ## Rolling back a deployment
 
 After deployment is completed the user will be presented with a dialog asking if they want to keep the applied settings.  There is a 30 second count down during which time you may test the system for functionality.  If the dialog does not confirm that the changes should be kept in place the changes made to the hist will rollback to the previous state.
+
+![image](https://user-images.githubusercontent.com/1545372/199082443-528f2a32-8328-414d-aa5a-c7fc94c4abc2.png)
+
 
 This is intended to be a fail safe in the case where a misconfiguration disables interaction with the host.
 
