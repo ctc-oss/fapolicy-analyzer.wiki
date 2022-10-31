@@ -137,7 +137,7 @@ To accomplish this we do the following
 
 After deployment is completed the user will be presented with a dialog asking if they want to keep the applied settings.  There is a 30 second count down during which time you may test the system for functionality.  If the dialog does not confirm that the changes should be kept in place the changes made to the hist will rollback to the previous state.
 
-![image](https://user-images.githubusercontent.com/1545372/199082443-528f2a32-8328-414d-aa5a-c7fc94c4abc2.png)
+![image](https://user-images.githubusercontent.com/1545372/199082783-2e8f9bc7-1ab6-47f2-8233-c54247815b21.png)
 
 
 This is intended to be a fail safe in the case where a misconfiguration disables interaction with the host.
@@ -148,6 +148,8 @@ This is intended to be a fail safe in the case where a misconfiguration disables
 
 ## Start and Stop
 
+![image](https://user-images.githubusercontent.com/1545372/199082898-7b455f1d-9aa1-4d90-ae08-48086c0e5df2.png)
+
 ## Fapolicyd-proof control
 
 DBUS, no disk access, functions even against deny+any+all+all
@@ -155,6 +157,8 @@ DBUS, no disk access, functions even against deny+any+all+all
 ---
 
 # Session management
+
+
 
 ## Saving edits that have not been deployed
 
