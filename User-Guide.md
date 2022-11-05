@@ -20,6 +20,8 @@ This application consists of several GUI tools that support configuration and ma
 
 System trust is sourced from the RPM database on the host machine.  The file locations are checked for size and sha256 hash to check for trust status as fapolicyd would.  The GUI highlights the untrusted files in red while trusted are in green.
 
+The intent here is to indicate in the GUI what the status of the file on disk is vs what fapolicyd has in the trust database. The trust database for system trust was derived from the rpm db, so a mismatch here indicates that the file on disk has changed from the originally installed file from the source rpm.
+
 ![image](https://user-images.githubusercontent.com/1545372/199081748-97a00afb-cf28-4195-89ef-622a60f26575.png)
 
 
@@ -32,6 +34,8 @@ From this view you are able to resolve trust issues by adding files with discrep
 In addition to the RPM database, fapolicyd can source trust from a text file or collection of text files.  In the GUI we call this trust Ancillary trust.
 
 From this view you are able to add additional files or directories of files that will add to system trust when the files are not know, or override it if the file was already in the rpm db.
+
+A mismatch highlighted here indicates that the file that was originally trusted has changed in some way.
 
 ![image](https://user-images.githubusercontent.com/1545372/199081663-578249e8-e81a-4407-8225-71e3db2c3bb6.png)
 
@@ -72,6 +76,42 @@ The file delimeters in the editor are referred to as file markers.  These annota
 File markers consist of the file name wrapped in square braces
 
 `[01-my.rules]`
+
+File markers are inserted automatically when loading rules.d.  While editing, markers may be added or removed to split or merge rules into the corresponding rules files.
+
+### Examples
+
+A rule set that contains three rules, originally sourced from a single file
+
+```
+[single-file.rules]
+r1
+r2
+r3
+```  
+
+Can be split into multiple rule files
+
+```
+[00-my-rules.rules]
+r1
+[01-my-rules.rules]
+r2
+[02-my-rules.rules]
+r3
+```  
+
+An then rules can merge into a single file by removing a marker
+
+```
+[00-my-rules.rules]
+r1
+[01-my-rules.rules]
+r2
+r3
+```  
+
+A root marker is required, if not specified it will be inserted by the application using a default file name.
 
 
 ---
