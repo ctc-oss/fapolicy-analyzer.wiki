@@ -7,6 +7,11 @@ File Access Policy Analyzer
 
 This application consists of several GUI tools that support configuration and management of fapolicyd.
 
+1. Trust Administration
+2. Rule Administration
+3. Policy Profiling
+4. Log Analysis
+
 ---
 
 # Trust Administration
