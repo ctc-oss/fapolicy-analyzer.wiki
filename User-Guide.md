@@ -147,12 +147,12 @@ A root marker is required, if not specified it will be inserted by the applicati
 
 ## How the Profiler works
 
-Take fapolicyd offline
-Restart fapolicyd service in debug mode, redirecting logs
-Execute an application
-Take profiling fapolicyd offline
-Restart standard fapolicyd service
-Send the logs to the Policy Analyzer
+1. Take fapolicyd offline
+2. Restart fapolicyd service in debug mode, redirecting logs
+3. Execute an application
+4. Take profiling fapolicyd offline
+5. Restart standard fapolicyd service
+6. Send the logs to the Policy Analyzer
 
 ## Configuring a profiler session
 
@@ -183,7 +183,15 @@ The analyzer can be accessed in two ways
 
 ## Syslog
 
+Using the `Tool > Analyze from Syslog` menu option will load the syslog log into the analyzer.
+
+The required format for syslog entries must be added to the fapolicyd configuration.
+
+`syslog_format = rule,dec,perm,uid,gid,pid,exe,:,path,ftype,trust`
+
 ## Audit log
+
+Analyzing kernel audit log entries will be added to a future release, tracked in [issue #294](https://github.com/ctc-oss/fapolicy-analyzer/issues/294)
 
 ## Reconciling trust
 
