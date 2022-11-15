@@ -239,7 +239,9 @@ This is intended to be a fail safe in the case where a misconfiguration disables
 
 ## Fapolicyd-proof control
 
-DBUS, no disk access, functions even against deny+any+all+all
+Because fapolicyd has the ability to reject any disk accesses we must be very careful when considering the resiliency of control the application provides.  If we were to rely on controlling the fapolicyd service using the `systemctl` utility there is a chance that deploying a stringent rule such as `deny perm=any all : all` we could lose the ability to control the daemon.
+
+To ensure resiliency we control fapolicyd using DBUS messages to signal system operations.  This ensures we can start / stop the fapolicyd service even given stringent rules. This is used for both deployments and manual control (via the System menu), and gives the application resiliency that is hard to accomplish using existing command line tools.
 
 ---
 
