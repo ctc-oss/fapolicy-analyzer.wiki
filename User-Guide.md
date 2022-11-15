@@ -25,15 +25,15 @@ The intent here is to indicate in the GUI what the status of the file on disk is
 ![image](https://user-images.githubusercontent.com/1545372/199081748-97a00afb-cf28-4195-89ef-622a60f26575.png)
 
 ### Available User Interactions
-- Sort entries based on their trusted status.  T = Trusted, D = Discrepancy
-- Sort entries based on the file modified time.
-- Sort entries based on file name.
-- Search for entries using the search field.
-- Select entries and view the metadata displayed in the right hand columns
-  - Path, hash, size in the fapolicyd database
-  - Stat of actual file on disk
-  - File trusted status summary
-- Select one or more files with discrepancies and click Add to trust database to create trust entries for them.
+1. Sort entries based on their trusted status.  T = Trusted, D = Discrepancy
+2. Sort entries based on the file modified time.
+3. Sort entries based on file name.
+4. Search for entries using the search field.
+5. Select entries and view the metadata displayed in the right hand columns
+  a. Path, hash, size in the fapolicyd database
+  b. Stat of actual file on disk
+  c. File trusted status summary
+6. Select one or more files with discrepancies and click Add to trust database to create trust entries for them.
 
 After adding trust entries the deployment options on the toolbar become active.  See the Deployment section for more details. 
 
@@ -52,16 +52,16 @@ A mismatch highlighted here indicates that the file that was originally trusted 
 ![image](https://user-images.githubusercontent.com/1545372/199081663-578249e8-e81a-4407-8225-71e3db2c3bb6.png)
 
 ### Available User Interactions
-- Sort entries based on their trusted status.  T = Trusted, D = Discrepancy
-- Sort entries based on the file modified time.
-- Sort entries based on file name.
-- Search for entries using the search field.
-- Select entries and view the metadata displayed in the right hand columns
-  - Path, hash, size in the fapolicyd database
-  - Stat of actual file on disk
-  - File trusted status summary
-- Select one or more Trusted entries and click Untrust to remove from trust database.
-- Select one or more files with discrepancies and click Trust to trust database.
+1. Sort entries based on their trusted status.  T = Trusted, D = Discrepancy
+2. Sort entries based on the file modified time.
+3. Sort entries based on file name.
+4. Search for entries using the search field.
+5. Select entries and view the metadata displayed in the right hand columns
+  a. Path, hash, size in the fapolicyd database
+  b. Stat of actual file on disk
+  c. File trusted status summary
+6. Select one or more Trusted entries and click Untrust to remove from trust database.
+7. Select one or more files with discrepancies and click Trust to trust database.
 
 
 ## Trust.d support
@@ -85,6 +85,11 @@ The tree view of rules bridges some gaps in rendering of rules within the text e
 
 ![image](https://user-images.githubusercontent.com/1545372/199081904-8ed77f1f-8ae3-47de-a9b8-365545d238c9.png)
 
+### Available User Interactions
+1. Collapse / expand the rules tree at the file level
+2. Collapse / expand the Status Information tree that display messages from the rule parse
+
+This view is currently read-only.
 
 ## Flattening of rules.d
 
@@ -144,6 +149,11 @@ A root marker is required, if not specified it will be inserted by the applicati
 
 ![image](https://user-images.githubusercontent.com/1545372/199082161-c1ff164d-db6d-4cac-80e2-b0f790453e5d.png)
 
+### Available User Interactions
+
+1. Profiler launch configuration entry
+2. Profiler start / stop buttons
+3. Analyze profiler results button
 
 ## How the Profiler works
 
