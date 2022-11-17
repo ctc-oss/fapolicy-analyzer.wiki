@@ -195,7 +195,12 @@ Each column contains a search field to perform filtering of entries.  There are 
 Future: The rule associated to the log entry will be displayed within the object column. [#653](https://github.com/ctc-oss/fapolicy-analyzer/issues/653).
 
 ### Available User Interactions
-1. Filtering 
+1. Filtering from header of each column
+2. Perspective switch from header of first column
+3. Sorting based on column content from the header of that column
+4. Right click operations
+  a. Reconcile trust discrepancy
+  b. Jump to rule view
 
 
 ## Debug logs
@@ -215,6 +220,8 @@ The required format for syslog entries must be added to the fapolicyd configurat
 Future: Analyzing kernel audit log entries will be added to a future release, tracked in [issue #294](https://github.com/ctc-oss/fapolicy-analyzer/issues/294)
 
 ## Reconciling trust
+
+When the analyzer shows that a file access was denied due to trust issue, the user can use a right click operation to reconcile the trust issue by updating the trust database with the content that matches the on-disk file.
 
 ---
 
