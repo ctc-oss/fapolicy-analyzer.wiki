@@ -22,7 +22,8 @@ System trust is sourced from the RPM database on the host machine.  The file loc
 
 The intent here is to indicate in the GUI what the status of the file on disk is vs what fapolicyd has in the trust database. The trust database for system trust was derived from the rpm db, so a mismatch here indicates that the file on disk has changed from the originally installed file from the source rpm.
 
-![image](https://user-images.githubusercontent.com/1545372/199081748-97a00afb-cf28-4195-89ef-622a60f26575.png)
+![image](https://user-images.githubusercontent.com/1545372/202922046-0bd5d672-f301-4b5d-bb8c-f481e121dc2c.png)
+
 
 ### Available User Interactions
 1. Sort entries based on their trusted status.  T = Trusted, D = Discrepancy
@@ -49,19 +50,20 @@ From this view you are able to add additional files or directories of files that
 
 A mismatch highlighted here indicates that the file that was originally trusted has changed in some way.
 
-![image](https://user-images.githubusercontent.com/1545372/199081663-578249e8-e81a-4407-8225-71e3db2c3bb6.png)
+![image](https://user-images.githubusercontent.com/1545372/202922283-6686586d-5ed3-4888-810d-7b3ee56a618f.png)
 
 ### Available User Interactions
 1. Sort entries based on their trusted status.  T = Trusted, D = Discrepancy
 2. Sort entries based on the file modified time.
 3. Sort entries based on file name.
 4. Search for entries using the search field.
-5. Select entries and view the metadata displayed in the right hand columns
+5. Add trusted entries to the database using a file selection tool.
+6. Select entries and view the metadata displayed in the right hand columns
   a. Path, hash, size in the fapolicyd database
   b. Stat of actual file on disk
   c. File trusted status summary
-6. Select one or more Trusted entries and click Untrust to remove from trust database.
 7. Select one or more files with discrepancies and click Trust to trust database.
+8. Select one or more Trusted entries and click Untrust to remove from trust database.
 
 
 ## Trust.d support
