@@ -79,18 +79,30 @@ Ancillary trust currently only supports the single file configuration.  Near ter
 
 The GUI contains a text based rule editor that provides text highlighting and rules.d flattening to improve the rule editing experience.
 
-![image](https://user-images.githubusercontent.com/1545372/203069033-5e4e01a7-2428-4b88-ad98-1aea2ef9503f.png)
+![image](https://user-images.githubusercontent.com/1545372/203070186-0ae14df5-cc11-4a19-ae1a-42cd3e12c4a2.png)
 
+### Available User Interactions
+1. Deploy changes to disk and apply to fapolicyd
+2. Validate and lint the current editor content, without saving it
+3. Save the current editor content to the session, validates prior to saving
+4. Editor for text based rules, with syntax highlighting 
+5. Collapse / expand the Status Information tree that display messages from the rule parse
+6. File marker annotations allow manipulating file content from within the text editor
 
 ## Rule Viewer
 
 The tree view of rules bridges some gaps in rendering of rules within the text editor.  The ability to provide the flattened rule id and perform mouse operations on specific rules is currently limited to this view.
 
-![image](https://user-images.githubusercontent.com/1545372/203069224-cb6d575c-e2d8-46f6-8b56-7bee2f75e04e.png)
+![image](https://user-images.githubusercontent.com/1545372/203071000-6f4f4979-e585-454a-8448-2e2e7630d934.png)
 
 ### Available User Interactions
-1. Collapse / expand the rules tree at the file level
-2. Collapse / expand the Status Information tree that display messages from the rule parse
+1. Deploy changes to disk and apply to fapolicyd
+2. Validate and lint the current editor content, without saving it
+3. Save the current editor content to the session, validates prior to saving
+4. Search field to search for rules based on text content
+5. Collapse / expand the rules tree at the file level
+6. File marker annotations
+7. Collapse / expand the Status Information tree that display messages from the rule parse
 
 This view is currently read-only.
 
