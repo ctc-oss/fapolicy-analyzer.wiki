@@ -22,8 +22,7 @@ System trust is sourced from the RPM database on the host machine.  The file loc
 
 The intent here is to indicate in the GUI what the status of the file on disk is vs what fapolicyd has in the trust database. The trust database for system trust was derived from the rpm db, so a mismatch here indicates that the file on disk has changed from the originally installed file from the source rpm.
 
-![image](https://user-images.githubusercontent.com/1545372/202922046-0bd5d672-f301-4b5d-bb8c-f481e121dc2c.png)
-
+![image](https://user-images.githubusercontent.com/1545372/203043945-4f51bf92-41a4-4bc7-bd21-b59c747e8c3b.png)
 
 ### Available User Interactions
 1. Sort entries based on their trusted status.  T = Trusted, D = Discrepancy
@@ -35,6 +34,7 @@ The intent here is to indicate in the GUI what the status of the file on disk is
   b. Stat of actual file on disk
   c. File trusted status summary
 6. Select one or more files with discrepancies and click Add to trust database to create trust entries for them.
+7. Deploy changes to disk and apply to fapolicyd
 
 After adding trust entries the deployment options on the toolbar become active.  See the Deployment section for more details. 
 
@@ -50,7 +50,7 @@ From this view you are able to add additional files or directories of files that
 
 A mismatch highlighted here indicates that the file that was originally trusted has changed in some way.
 
-![image](https://user-images.githubusercontent.com/1545372/202922283-6686586d-5ed3-4888-810d-7b3ee56a618f.png)
+![image](https://user-images.githubusercontent.com/1545372/203044106-a405fc8b-693a-45c8-a434-df48601954e7.png)
 
 ### Available User Interactions
 1. Sort entries based on their trusted status.  T = Trusted, D = Discrepancy
@@ -64,6 +64,7 @@ A mismatch highlighted here indicates that the file that was originally trusted 
   c. File trusted status summary
 7. Select one or more files with discrepancies and click Trust to trust database.
 8. Select one or more Trusted entries and click Untrust to remove from trust database.
+9. Deploy changes to disk and apply to fapolicyd 
 
 
 ## Trust.d support
