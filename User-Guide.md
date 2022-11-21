@@ -269,8 +269,10 @@ To accomplish this we do the following
 
 After deployment is completed the user will be presented with a dialog asking if they want to keep the applied settings.  There is a 30 second count down during which time you may test the system for functionality.  If the dialog does not confirm that the changes should be kept in place the changes made to the hist will rollback to the previous state.
 
-![image](https://user-images.githubusercontent.com/1545372/199082783-2e8f9bc7-1ab6-47f2-8233-c54247815b21.png)
+![image](https://user-images.githubusercontent.com/1545372/203081980-434f25c4-8022-44ae-a2fd-89bc464e9e30.png)
 
+1. Status message indicating the deployment was successful
+2. Modal dialog that allows selection up to when the timer expires
 
 This is intended to be a fail safe in the case where a misconfiguration disables interaction with the host.
 
