@@ -79,7 +79,7 @@ Ancillary trust currently only supports the single file configuration.  Near ter
 
 The GUI contains a text based rule editor that provides text highlighting and rules.d flattening to improve the rule editing experience.
 
-![image](https://user-images.githubusercontent.com/1545372/199081822-e50444a4-fca0-43a1-aa82-bc89f88f3547.png)
+![image](https://user-images.githubusercontent.com/1545372/203069033-5e4e01a7-2428-4b88-ad98-1aea2ef9503f.png)
 
 
 ## Rule Viewer
