@@ -210,22 +210,25 @@ The analyzer can be accessed in two ways
 
 The analyzer tool displays a three column faceted view that allows for graphical browsing of a fapolicyd log.  The three column configuration represents data from a log entry per line, with the columns representing the user/group, subject, object.
 
-![image](https://user-images.githubusercontent.com/1545372/199082308-84511035-03c5-4046-bead-9f100e1c8ff0.png)
+![image](https://user-images.githubusercontent.com/1545372/203081315-b141721f-3732-444f-b888-c5ed63117f60.png)
 
 The first two columns are reversible, allowing the user to use a starting perspective of either user/group or subject.  The double arrow button within the first column header flips the perspective.
 
 Each column contains a search field to perform filtering of entries.  There are also right click options available for entries that provide trust reconciliation.
 
-Future: The rule associated to the log entry will be displayed within the object column. [#653](https://github.com/ctc-oss/fapolicy-analyzer/issues/653).
-
 ### Available User Interactions
-1. Filtering from header of each column
-2. Perspective switch from header of first column
-3. Sorting based on column content from the header of that column
-4. Right click operations
+1. Deploy changes to disk and apply to fapolicyd
+2. Refresh the data display based on the original source
+3. Filter the User / Group column based on text content
+4. Perspective switch between the User / Group and Subject
+5. Filter the Subject display based on text content
+6. Filter the Object display based on text content
+7. Metadata for selected User / Group
+8. Stat output for selected Subject
+9. Stat output for selected Object
+10. Right click operations
   a. Reconcile trust discrepancy
   b. Jump to rule view
-
 
 ## Debug logs
 
