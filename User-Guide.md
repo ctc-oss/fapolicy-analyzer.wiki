@@ -86,7 +86,7 @@ The GUI contains a text based rule editor that provides text highlighting and ru
 
 The tree view of rules bridges some gaps in rendering of rules within the text editor.  The ability to provide the flattened rule id and perform mouse operations on specific rules is currently limited to this view.
 
-![image](https://user-images.githubusercontent.com/1545372/199081904-8ed77f1f-8ae3-47de-a9b8-365545d238c9.png)
+![image](https://user-images.githubusercontent.com/1545372/203069224-cb6d575c-e2d8-46f6-8b56-7bee2f75e04e.png)
 
 ### Available User Interactions
 1. Collapse / expand the rules tree at the file level
