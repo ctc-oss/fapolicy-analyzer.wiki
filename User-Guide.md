@@ -160,13 +160,22 @@ A root marker is required, if not specified it will be inserted by the applicati
 
 # Policy Profiler
 
-![image](https://user-images.githubusercontent.com/1545372/199082161-c1ff164d-db6d-4cac-80e2-b0f790453e5d.png)
+![image](https://user-images.githubusercontent.com/1545372/203074621-4cd23d49-8220-4826-9214-2ba01a6ea91b.png)
+
 
 ### Available User Interactions
 
-1. Profiler launch configuration entry
-2. Profiler start / stop buttons
-3. Analyze profiler results button
+1. Start Profiling
+2. Stop Profiling
+3. Load results in Policy Analyzer
+4. Clear Profiler launch configuration entry text fields
+5. Executable target path, relative or absolute (required)
+6. Arguments to pass to the executable target (optional)
+7. User to execute target as (optional: default root)
+8. Working directory to launch target from (optional)
+9. Environment variables to pass to target (optional)
+10. Keep profiling session active for more than one profiler run
+11. Display text output from stderr and stdout logs from both fapolicyd and target executable
 
 ## How the Profiler works
 
