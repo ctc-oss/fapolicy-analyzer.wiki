@@ -302,7 +302,7 @@ At any point between deployments, a user can save their current work on the host
 
 ![SaveSession_Menu](https://user-images.githubusercontent.com/36828847/205768895-e72ed82d-03d1-4b08-8f28-de159e1aec05.png)
 
-Note that there is a known issue where the fapolicy-analyzer does not add a default suffix to the saved session file, consequently the display filtering option should be set for both `Save` and `Open` operations to `All files` in order for the existing files to be visible in the File Chooser dialog.
+Note that there is a known issue where the fapolicy-analyzer does not add a default suffix to the saved session file, consequently the display filtering option should be set for both `Save` and `Open` operations to `Any files` in order for the existing files to be visible in the File Chooser dialog.
 
 ![SaveSession_FileSaveDlg](https://user-images.githubusercontent.com/36828847/205769072-d8ae5889-faff-4520-bae0-f57283518919.png)
 
@@ -312,7 +312,7 @@ Conversely, in order to restore a previously saved user session the user can inv
 
 ![OpenSession_Menu](https://user-images.githubusercontent.com/36828847/205770011-5b74537e-e385-4929-9148-4cd0c3472283.png)
 
-And as mentioned in the note above, set the `File Chooser dialog`'s display filter option to `All files` in order to see the filesystems's files as the user navigates to the desired saved session file.
+And as mentioned in the note above, set the `File Chooser dialog`'s display filter option to `Any files` in order to see the filesystems's files as the user navigates to the desired saved session file.
 
 ![OpenSession_FileOpenDlg](https://user-images.githubusercontent.com/36828847/205770060-5ae7b779-7ed6-4173-ac42-5f95e4436cfa.png)
 
