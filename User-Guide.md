@@ -318,4 +318,4 @@ And as mentioned in the note above, set the `File Chooser dialog`'s display filt
 
 Upon loading the user's edit session can continue:
 
-![OpenSession_PostLoad](https://user-images.githubusercontent.com/36828847/205770162-6870b7b8-25c4-4a60-add8-f15d0fe2dcf1.png)
+![OpenSession_PostLoad](https://user-images.githubusercontent.com/36828847/205775304-2fcfec61-7785-48f2-a138-f918ae7955da.png)
