@@ -312,7 +312,7 @@ The work-around for the above bug is for the user to explicitly set the display 
 
 ## Restoring edits saved to a file
 
-To restore a previously saved user session the user can invoke the `Open` file operation via the `File > Open` menu item:use
+To restore a previously saved user session the user can invoke the `Open` file operation via the `File > Open` menu item:
 
 ![fapa_anc_trust_restart_cropped](https://user-images.githubusercontent.com/36828847/210442589-1dc8aa76-48d5-427f-bcbd-7ef5ea0654a4.png)
 
