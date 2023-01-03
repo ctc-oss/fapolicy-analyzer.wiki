@@ -298,21 +298,25 @@ User sessions with undeployed operations can be saved either explicitly by the u
 
 ## Saving edits that have not been deployed
 
-At any point between deployments, a user can save their current work on the host system through the File menu: `File > Save` or `File > Save As...` with the former's operation identical to the latter's for the first save operation, i.e. the user will be prompted for a file path on the first save operation.
+At any point between deployments, a user can save their current work on the host system through the File menu: `File > Save` or `File > Save As...` with the former's operation identical to the latter's for the first save operation.
 
 ![fapa_anc_trust_add_file_save_cropped](https://user-images.githubusercontent.com/36828847/210442176-5aeb1935-b7b2-4c59-8b9f-c3d3340c5f88.png)
 
-Note that there is a known issue where the fapolicy-analyzer does not add a default suffix to the saved session file, consequently the display filtering option should be set for both `Save` and `Open` operations to `Any files` in order for the existing files to be visible in the File Chooser dialog.
+In either of those scenarios, the File Choser dialog will be displayed:
 
 ![fapa_anc_trust_save_session_cropped](https://user-images.githubusercontent.com/36828847/210442257-eb8e224e-bcf3-453a-bce3-e375f7d823c8.png)
 
+Note that there is a known issue where the fapolicy-analyzer session file's default file suffix (json) is not correctly set, affecting the files displayed within both the `Save As` and `Open` File Chooser dialogs. Additionally, the default `json` suffix is not automatically appended to the saved session file.
+
+The work-around for the above bug is for the user to explicitly set the display filtering option for both `Save` and `Open` operations to `Any files` in order for the existing files to be visible in the File Chooser dialog. On session file saves, the user will need to explicitly add the `json` file suffix.
+
 ## Restoring edits saved to a file
 
-Conversely, in order to restore a previously saved user session the user can invoke the `Open` file operation via the `File > Open` menu item:
+To restore a previously saved user session the user can invoke the `Open` file operation via the `File > Open` menu item:use
 
 ![fapa_anc_trust_restart_cropped](https://user-images.githubusercontent.com/36828847/210442589-1dc8aa76-48d5-427f-bcbd-7ef5ea0654a4.png)
 
-And as mentioned in the note above, set the `File Chooser dialog`'s display filter option to `Any files` in order to see the filesystems's files as the user navigates to the desired saved session file.
+And as mentioned in the note above, set the `File Chooser` dialog's display filter option to `Any files` in order to see the filesystems's files as the user navigates to the desired saved session file.
 
 ![fapa_anc_trust_session_open_any_cropped](https://user-images.githubusercontent.com/36828847/210443796-f05722a7-4258-4e94-96c5-9c8a1dd72b3b.png)
 
