@@ -302,13 +302,13 @@ At any point between deployments, a user can save their current work on the host
 
 ![fapa_anc_trust_add_file_save_cropped](https://user-images.githubusercontent.com/36828847/210442176-5aeb1935-b7b2-4c59-8b9f-c3d3340c5f88.png)
 
-In either of those scenarios, the File Choser dialog will be displayed:
+In either of those scenarios, the File Choser dialog will be displayed. Navigate to the desired directory and specify the filename:
 
 ![fapa_anc_trust_save_session_cropped](https://user-images.githubusercontent.com/36828847/210442257-eb8e224e-bcf3-453a-bce3-e375f7d823c8.png)
 
 Note that there is a known issue where the fapolicy-analyzer session file's default file suffix (json) is not correctly set, affecting the files displayed within both the `Save As` and `Open` File Chooser dialogs. Additionally, the default `json` suffix is not automatically appended to the saved session file.
 
-The work-around for the above bug is for the user to explicitly set the display filtering option for both `Save` and `Open` operations to `Any files` in order for the existing files to be visible in the File Chooser dialog. On session file saves, the user will need to explicitly add the `json` file suffix.
+The work-around for the above bug is for the user to explicitly set the display filtering option for both `Save` and `Open` operations to `Any files` in order for the existing files to be visible in the File Chooser dialog. On session file saves, the user will need to explicitly add the `json` file suffix is desired. Ultimately, the session file suffix has no functional consequences on the operation of the `fapolicy-analyzer.`
 
 ## Restoring edits saved to a file
 
