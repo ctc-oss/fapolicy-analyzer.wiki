@@ -318,12 +318,9 @@ To restore a previously saved user session the user can invoke the `Open` file o
 
 And as mentioned in the note above, set the `File Chooser` dialog's display filter option to `Any files` in order to see the filesystems's files as the user navigates to the desired saved session file.
 
-![fapa_anc_trust_session_open_any_cropped](https://user-images.githubusercontent.com/36828847/210443796-f05722a7-4258-4e94-96c5-9c8a1dd72b3b.png)
-
 ![fapa_anc_trust_session_open_any_cropped](https://user-images.githubusercontent.com/36828847/210453436-f2ed5c02-05e4-4184-819c-de042c431f36.png)
-
-
-Upon loading the user's edit session can continue:
+n save
+Upon reloading the saved session, the user's edit session can continue at the point of the prior session save:
 
 ![fapa_anc_trust_session_loaded_cropped](https://user-images.githubusercontent.com/36828847/210443867-7d1cf0a7-515b-40f5-8f73-560c2397fb40.png)
 
