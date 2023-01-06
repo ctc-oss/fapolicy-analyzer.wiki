@@ -300,11 +300,11 @@ User sessions with undeployed operations can be saved either explicitly by the u
 
 At any point between deployments, a user can save their current work on the host system through the File menu: `File > Save` or `File > Save As...` with the former's operation identical to the latter's for the first save operation.
 
-![fapa_anc_trust_add_file_save_cropped](https://user-images.githubusercontent.com/36828847/210442176-5aeb1935-b7b2-4c59-8b9f-c3d3340c5f88.png)
+![fapa-anc-trust-add-file-save-cropped](https://user-images.githubusercontent.com/36828847/210442176-5aeb1935-b7b2-4c59-8b9f-c3d3340c5f88.png)
 
 In either of those scenarios, the File Choser dialog will be displayed. Navigate to the desired directory and specify the filename:
 
-![fapa_anc_trust_save_session_cropped](https://user-images.githubusercontent.com/36828847/210442257-eb8e224e-bcf3-453a-bce3-e375f7d823c8.png)
+![fapa-anc-trust-save-session-cropped](https://user-images.githubusercontent.com/36828847/210442257-eb8e224e-bcf3-453a-bce3-e375f7d823c8.png)
 
 Note that there is a known issue where the fapolicy-analyzer session file's default file suffix (json) is not correctly set, affecting the files displayed within both the `Save As` and `Open` File Chooser dialogs. Additionally, the default `json` suffix is not automatically appended to the saved session file.
 
@@ -314,13 +314,13 @@ The work-around for the above bug is for the user to explicitly set the display 
 
 To restore a previously saved user session the user can invoke the `Open` file operation via the `File > Open` menu item:
 
-![fapa_anc_trust_restart_cropped](https://user-images.githubusercontent.com/36828847/210442589-1dc8aa76-48d5-427f-bcbd-7ef5ea0654a4.png)
+![fapa-anc-trust-restart-cropped](https://user-images.githubusercontent.com/36828847/210442589-1dc8aa76-48d5-427f-bcbd-7ef5ea0654a4.png)
 
 And as mentioned in the note above, set the `File Chooser` dialog's display filter option to `Any files` in order to see the filesystems's files as the user navigates to the desired saved session file.
 
-![fapa_anc_trust_session_open_any_cropped](https://user-images.githubusercontent.com/36828847/210453436-f2ed5c02-05e4-4184-819c-de042c431f36.png)
+![fapa-anc-trust-session-open-any-cropped](https://user-images.githubusercontent.com/36828847/210453436-f2ed5c02-05e4-4184-819c-de042c431f36.png)
 n save
 Upon reloading the saved session, the user's edit session can continue at the point of the prior session save:
 
-![fapa_anc_trust_session_loaded_cropped](https://user-images.githubusercontent.com/36828847/210443867-7d1cf0a7-515b-40f5-8f73-560c2397fb40.png)
+![fapa-anc-trust-session-loaded-cropped](https://user-images.githubusercontent.com/36828847/210443867-7d1cf0a7-515b-40f5-8f73-560c2397fb40.png)
 
