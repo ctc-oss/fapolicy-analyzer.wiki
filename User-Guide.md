@@ -147,31 +147,31 @@ File markers are inserted automatically when loading rules.d.  While editing, ma
 A rule set that contains three rules, originally sourced from a single file
 
 ```
-[single-file.rules]
-r1
-r2
-r3
+allow perm=any uid=0 trust=1 : all
+allow perm=execute all : trust=1
+deny perm=execute all : all
+
 ```  
 
 Can be split into multiple rule files
 
 ```
 [00-my-rules.rules]
-r1
+allow perm=any uid=0 trust=1 : all
 [01-my-rules.rules]
-r2
+allow perm=execute all : trust=1
 [02-my-rules.rules]
-r3
+deny perm=execute all : all
 ```  
 
-And then rules can merge into a single file by removing a marker
+And then two rules are merged together into a single file by removing a marker
 
 ```
 [00-my-rules.rules]
-r1
+allow perm=any uid=0 trust=1 : all
 [01-my-rules.rules]
-r2
-r3
+allow perm=execute all : trust=1
+deny perm=execute all : all
 ```  
 
 A root marker is required, if not specified it will be inserted by the application using a default file name.
