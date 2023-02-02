@@ -14,6 +14,8 @@ File Access Policy Analyzer
 
 A graphical user interface (GUI) tool that assists with operation and maintenance of the File Access Policy Daemon (fapolicyd).
 
+In the remainder of this document we will refer to the File Access Policy Analyzer as the _analyzer_.
+
 ### Goals
 * Detect and resolve file trust discrepancies between the trusted system configuration and the actual system configuration.
 * Author file access rules using GUI components that make understanding and editing easier compared to a plain-text editor.
@@ -39,7 +41,7 @@ This application consists of several GUI tools:
 
 The term "system trust" represents an immutable store of trust that is sourced from the RPM database on the host machine. This trust is updated when fapolicyd starts or receives a reload signal, at which time the RPM database is parsed and filtered, and applicable entries are used to populate the fapolicyd trust store.
 
-When the fapolicy-analyzer GUI is started the fapolicyd trust store is parsed and file locations on disk are checked against the expected size and sha256 hashes to determin trusted/untrusted status.  The trust administration view highlights the untrusted files in red while trusted are in green.
+When the analyzer is started the fapolicyd trust store is parsed and file locations on disk are checked against the expected size and sha256 hashes to determin trusted/untrusted status.  The trust administration view highlights the untrusted files in red while trusted are in green.
 
 The intent here is to clearly indicate the trusted/untrusted status of the file on disk. Untrusted status in the system trust view indicates that the file on disk has changed from what was installed by the originating RPM.
 
@@ -57,9 +59,7 @@ The intent here is to clearly indicate the trusted/untrusted status of the file 
 6. Select one or more files with discrepancies and click the "Add to Ancillary Trust" button to create trust entries for them.
 7. Deploy changes to disk and apply to fapolicyd
 
-After adding trust entries the deployment options on the toolbar become active.  See the Deployment section for more details. 
-
-Known issue:  large RPM databases can take some time to load on single core machines.  The system trust code does utilize additional cores so there will be a linear drop in loading time as more cores are available.
+After adding trust entries the deployment options on the toolbar become active.  See the Deployment section for more details.
 
 From this view you are able to resolve trust issues by adding files with discrepancies to the ancillary trust.
 
@@ -90,7 +90,14 @@ Again the intent here is to clearly indicate the trusted/untrusted status of the
 
 ## Trust.d support
 
-Ancillary trust currently only supports the single file configuration.  Near term improvements are planned to add support for the trust.d backend.
+Mixed support for the fapolicyd trust.d backend exists.  The analyzer can fully load all trust files from the directory specified as the trust.d source.
+
+When any trust entry sourced from trust.d is modified, it will be written back to the file it originated in.
+
+When new trust entries are added there is currently no way to direct it to a trust.d file.  In this case entries are written to the default fapolicyd.trust file, which is located in /etc/fapolicyd.
+
+This configuration for trust.d is specified in fapolicy-analyzer.toml file.
+
 
 ---
 
@@ -144,37 +151,38 @@ File markers are inserted automatically when loading rules.d.  While editing, ma
 
 ### Examples
 
-A rule set that contains three rules, originally sourced from a single file
+A rule set that contains two rules, originally sourced from a single file
 
 ```
-allow perm=any uid=0 trust=1 : all
 allow perm=execute all : trust=1
 deny perm=execute all : all
-
 ```  
 
-Can be split into multiple rule files
+Can be split into multiple rule files by adding file markers as follows
 
 ```
-[00-my-rules.rules]
-allow perm=any uid=0 trust=1 : all
 [01-my-rules.rules]
 allow perm=execute all : trust=1
+
 [02-my-rules.rules]
 deny perm=execute all : all
 ```  
 
-And then two rules are merged together into a single file by removing a marker
+When the rules are deployed the file markers will be used identify what files will be present and what rules exist in each.  The content following a marker, up to the point of another marker, will be included in the file specified by the marker.
+
+The rules files are named relative to the configured rules.d location in the fapolicy-analyzer.toml file.  This location defaults to `/etc/fapolicyd/rules.d/`, so the example above would create two files, 1-my-rules.rules and 02-my-rules.rules, under `/etc/fapolicyd/rules.d/`.
+
+The previous set of rules can be merged together into a single file by removing one of the markers.
 
 ```
 [00-my-rules.rules]
-allow perm=any uid=0 trust=1 : all
-[01-my-rules.rules]
 allow perm=execute all : trust=1
 deny perm=execute all : all
 ```  
 
-A root marker is required, if not specified it will be inserted by the application using a default file name.
+A root marker is required, if not specified it will be inserted by the application using a default file name.  
+So if all markers were to be removed, the content in the editor would be saved under `/etc/fapolicyd/rules.d/00-analyzer.rules`.
+
 
 
 ---
@@ -219,7 +227,7 @@ Known issue:  there is no feedback to indicate the status of the running applica
 
 ## Analyzing after profiling
 
-The analyzer can be accessed in two ways
+The Policy Analysis can be exected by either
 
 1. Load the fapolicyd log file from the profiling session using the tools load from debug log option.
 2. Click the analyze button on the toolbar once the profiler session has ended.
@@ -229,7 +237,7 @@ The analyzer can be accessed in two ways
 
 # Policy Analyzer
 
-The analyzer tool displays a three column faceted view that allows for graphical browsing of a fapolicyd log.  The three column configuration represents data from a log entry per line, with the columns representing the user/group, subject, object.
+The Policy Analyzer tool displays a three column faceted view that allows for graphical browsing of a fapolicyd event log.  The three column configuration represents data from a log entry per line, with the columns representing the user/group, subject, object.
 
 ![image](https://user-images.githubusercontent.com/1545372/203081315-b141721f-3732-444f-b888-c5ed63117f60.png)
 
@@ -251,25 +259,31 @@ Each column contains a search field to perform filtering of entries.  There are 
   a. Reconcile trust discrepancy
   b. Jump to rule view
 
-## Debug logs
+### Reconciling trust
 
-Entrypoint to the analyzer using the `Tool > Analyze from Debug log` menu item will allow the user to pick a fapolicyd debug log that was generated by using the `--debug` option on the daemon.
+When the Policy Analyzer shows that a file access was denied due to trust issue, the user can use a right click operation to reconcile the trust issue by updating the trust database with the content that matches the on-disk file.
 
-## Syslog
+## Supported Event Log Sources
 
-Entrypoint to the analyzer Using the `Tool > Analyze from Syslog` menu item will load the systems current syslog journal into the analyzer.
+The Policy Analyzer view can be populated from a number of sources that provide fapolicyd event log data. 
+
+### fapolicyd Debug logs
+
+Entrypoint to the Policy Analyzer using the `Tool > Analyze from Debug log` menu item will allow the user to pick a fapolicyd debug log.
+
+The fapolicyd debug log may be generated by using the `--debug` option on the daemon
+
+### Syslog
+
+Entrypoint to the Policy Analyzer Using the `Tool > Analyze from Syslog` menu item will load the systems current syslog journal.
 
 The required format for syslog entries must be added to the fapolicyd configuration.
 
 `syslog_format = rule,dec,perm,uid,gid,pid,exe,:,path,ftype,trust`
 
-## Audit log
+### Kernel Audit log (libaudit) 
 
 Future: Analyzing kernel audit log entries will be added to a future release, tracked in [issue #294](https://github.com/ctc-oss/fapolicy-analyzer/issues/294)
-
-## Reconciling trust
-
-When the analyzer shows that a file access was denied due to trust issue, the user can use a right click operation to reconcile the trust issue by updating the trust database with the content that matches the on-disk file.
 
 ---
 
@@ -288,7 +302,9 @@ To accomplish this we do the following
 
 ## Rolling back a deployment
 
-After deployment is completed the user will be presented with a dialog asking if they want to keep the applied settings.  There is a 30 second count down during which time you may test the system for functionality.  If the dialog does not confirm that the changes should be kept in place the changes made to the hist will rollback to the previous state.
+After a deployment to disk is completed the user will be presented with a dialog asking if they want to keep the applied settings.
+There is a 30 second count down during which time you may test the system for functionality.  If the dialog does not receive a 
+confirmation that the changes should be kept in place, the changes deployed to disk will rollback to the previous state.
 
 ![image](https://user-images.githubusercontent.com/1545372/203081980-434f25c4-8022-44ae-a2fd-89bc464e9e30.png)
 
@@ -299,17 +315,25 @@ This is intended to be a fail safe in the case where a misconfiguration disables
 
 ---
 
-# Fapolicyd service control
+# Controlling the fapolicyd Service
+
+If the analyzer can limit the disk access it requires then it is in a unique position control fapolicyd after deploying new configuration.
+
+It is important to consider that simply loading the application is not enough.  As polices are created and deployed, the ability to return to disk to access anything may be limited.
+
+## Steps towards resiliency
+- Load and cache resources when the application starts up.
+    - Icons
+    - UI definitions
+    - Configuration
+- Communicate with systemd using DBUS, avoiding calls that access the file system (eg systemctl)
+
+Reducing disk access after starting is critical to providing a high level of resiliency and control in the case of fapolicyd limiting access.
+
 
 ## Start and Stop
 
 ![image](https://user-images.githubusercontent.com/1545372/199082898-7b455f1d-9aa1-4d90-ae08-48086c0e5df2.png)
-
-## Fapolicyd-proof control
-
-Because fapolicyd has the ability to reject any disk accesses we must be very careful when considering the resiliency of control the application provides.  If we were to rely on controlling the fapolicyd service using the `systemctl` utility there is a chance that deploying a stringent rule such as `deny perm=any all : all` we could lose the ability to control the daemon.
-
-To ensure resiliency we control fapolicyd using DBUS messages to signal system operations.  This ensures we can start / stop the fapolicyd service even given stringent rules. This is used for both deployments and manual control (via the System menu), and gives the application resiliency that is hard to accomplish using existing command line tools.
 
 ---
 
@@ -327,7 +351,7 @@ In either of those scenarios, the File Choser dialog will be displayed. Navigate
 
 ![fapa-anc-trust-save-session-cropped](https://user-images.githubusercontent.com/36828847/210442257-eb8e224e-bcf3-453a-bce3-e375f7d823c8.png)
 
-Note that there is a known issue where the fapolicy-analyzer session file's default file suffix (json) is not correctly set, affecting the files displayed within both the `Save As` and `Open` File Chooser dialogs. Additionally, the default `json` suffix is not automatically appended to the saved session file.
+Note that there is a known issue where the analyzer session file's default file suffix (json) is not correctly set, affecting the files displayed within both the `Save As` and `Open` File Chooser dialogs. Additionally, the default `json` suffix is not automatically appended to the saved session file.
 
 The work-around for the above bug is for the user to explicitly set the display filtering option for both `Save` and `Open` operations to `Any files` in order for the existing files to be visible in the File Chooser dialog. On session file saves, the user will need to explicitly add the `json` file suffix is desired. Ultimately, the session file suffix has no functional consequences on the operation of the `fapolicy-analyzer.`
 
@@ -340,7 +364,7 @@ To restore a previously saved user session the user can invoke the `Open` file o
 And as mentioned in the note above, set the `File Chooser` dialog's display filter option to `Any files` in order to see the filesystems's files as the user navigates to the desired saved session file.
 
 ![fapa-anc-trust-session-open-any-cropped](https://user-images.githubusercontent.com/36828847/210453436-f2ed5c02-05e4-4184-819c-de042c431f36.png)
-n save
+
 Upon reloading the saved session, the user's edit session can continue at the point of the prior session save:
 
 ![fapa-anc-trust-session-loaded-cropped](https://user-images.githubusercontent.com/36828847/210443867-7d1cf0a7-515b-40f5-8f73-560c2397fb40.png)
