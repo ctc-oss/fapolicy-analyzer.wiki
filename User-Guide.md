@@ -34,6 +34,26 @@ This application consists of several GUI tools:
 
 ---
 
+# Launching the application
+
+The application entrypoint script is located at `/usr/sbin/fapolicy-analyzer` and can be executed as
+
+`sudo fapolicy-analyzer`
+
+This entrypoint script integrates PolicyKit for privilege elevation allowing users to execute the application without the need for sudo.  Users may run without sudo which will present a prompt like
+
+```
+$ fapolicy-analyzer
+pkttyagent registering on the dbus...
+==== AUTHENTICATING FOR org.freedesktop.policykit.exec ====
+Authentication is needed to run `/usr/bin/env' as the super user
+Authenticating as: root
+Password:
+```
+
+At this point the user's password (not the root password) can be entered and the user may be elevated, dependent on the PolicyKit policy. 
+
+
 # Trust Administration
 
 
