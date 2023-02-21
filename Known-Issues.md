@@ -3,10 +3,10 @@
 This page tracks highlights important items from the issue tracker that will impact the user experience of the application.
 
 1. There are fapolicyd events in syslog, but nothing appears in the analyzer view
-  a. Has the configuration been updated to the supported syslog configuration string?
-  b. Is the time range on the analysis view set to the time period the events appeared?
+    - Has the configuration been updated to the supported syslog configuration string?
+    - Is the time range on the analysis view set to the time period the events appeared?
 2. No feedback and blocked screen while executing the Policy Profiler
-  - This will be resolved in v1.0
+    - This will be resolved in v1.0
 3. Application takes significant time to get past the splash screen
-  - This is due to the time it takes to hash the trust database contents
-  - This will be resolved in v1.0
+    - This is due to the time it takes to hash the trust database contents
+    - This will be resolved in v1.0
