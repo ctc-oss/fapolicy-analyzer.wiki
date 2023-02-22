@@ -67,7 +67,7 @@ Here is an example toml configuration file.
 [ui]
 initial_view = 'rules'
 
-[fapolicyd]
+[system]
 rules_file_path = '/etc/fapolicyd/rules.d'
 trust_lmdb_path = '/var/lib/fapolicyd'
 system_trust_path = '/var/lib/rpm'
