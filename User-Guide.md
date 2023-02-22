@@ -47,6 +47,10 @@ The intent here is to clearly indicate the trusted/untrusted status of the file 
 
 ![image](https://user-images.githubusercontent.com/1545372/203043945-4f51bf92-41a4-4bc7-bd21-b59c747e8c3b.png)
 
+Here is a test image:
+
+![image](images/TestImage.png)
+
 ### Available User Interactions
 1. Sort entries based on their trusted status.  T = Trusted, D = Discrepancy
 2. Sort entries based on the file modified time.
