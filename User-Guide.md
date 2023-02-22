@@ -53,6 +53,32 @@ Password:
 
 At this point the user's password (not the root password) can be entered and the user may be elevated, dependent on the PolicyKit policy. 
 
+# Configuration
+
+The application uses a single toml file to provide the options that will be described in the following sections.
+
+At version v1.0 this file is located at `/etc/fapolicy-analyzer/config.toml`.
+
+In older versions of the software, and in development environments, the file will be located under the XDG config directory `$HOME/.config/fapolicy-analyzer/config.toml`.
+
+Here is an example toml configuration file.
+
+```
+[ui]
+initial_view = 'rules'
+
+[fapolicyd]
+rules_file_path = '/etc/fapolicyd/rules.d'
+trust_lmdb_path = '/var/lib/fapolicyd'
+system_trust_path = '/var/lib/rpm'
+trust_dir_path = '/etc/fapolicyd/trust.d'
+trust_file_path = '/etc/fapolicyd/fapolicyd.trust'
+syslog_file_path = '/var/log/messages'
+
+[application]
+data_dir = '/home/dev/.local/share/fapolicy-analyzer'
+```
+
 
 # Trust Administration
 
@@ -116,7 +142,7 @@ When any trust entry sourced from trust.d is modified, it will be written back t
 
 When new trust entries are added there is currently no way to direct it to a trust.d file.  In this case entries are written to the default fapolicyd.trust file, which is located in /etc/fapolicyd.
 
-This configuration for trust.d is specified in fapolicy-analyzer.toml file.
+This configuration for trust.d is specified in the `config.toml`.
 
 
 ---
@@ -165,7 +191,9 @@ The file delimeters in the editor are referred to as file markers.  These annota
 
 File markers consist of the file name wrapped in square braces
 
-`[01-my.rules]`
+```
+[01-my.rules]
+```
 
 File markers are inserted automatically when loading rules.d.  While editing, markers may be added or removed to split or merge rules into the corresponding rules files.
 
@@ -190,7 +218,7 @@ deny perm=execute all : all
 
 When the rules are deployed the file markers will be used identify what files will be present and what rules exist in each.  The content following a marker, up to the point of another marker, will be included in the file specified by the marker.
 
-The rules files are named relative to the configured rules.d location in the fapolicy-analyzer.toml file.  This location defaults to `/etc/fapolicyd/rules.d/`, so the example above would create two files, 1-my-rules.rules and 02-my-rules.rules, under `/etc/fapolicyd/rules.d/`.
+The rules files are named relative to the configured rules.d location in the `config.toml` file.  This location defaults to `/etc/fapolicyd/rules.d/`, so the example above would create two files, 1-my-rules.rules and 02-my-rules.rules, under `/etc/fapolicyd/rules.d/`.
 
 The previous set of rules can be merged together into a single file by removing one of the markers.
 
