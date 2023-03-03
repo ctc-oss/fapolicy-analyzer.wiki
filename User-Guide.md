@@ -11,7 +11,7 @@ In the remainder of this document we will refer to the File Access Policy Analyz
 
 ## Versions
 
-- v0.6.8 - Beta release, functional but with some [known issues](https://github.com/ctc-oss/fapolicy-analyzer/wiki/Known-Issues). Currently published to Fedora and EPEL 8.
+- v0.6.8 - Beta release, functional with some [known issues](https://github.com/ctc-oss/fapolicy-analyzer/wiki/Known-Issues). Available from on Fedora and EPEL 8.
 - v1.0.0 RC - Stable release. Available from [GitHub releases](https://github.com/ctc-oss/fapolicy-analyzer/releases).
 
 ## Terminology
