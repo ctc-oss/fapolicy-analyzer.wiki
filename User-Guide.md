@@ -62,11 +62,9 @@ At this point the user's password (not the root password) can be entered and the
 
 The application uses a single toml file to provide the options that will be described in the following sections.
 
-At version v1.0 this file is located at `/etc/fapolicy-analyzer/config.toml`.
+This config file will be located under the XDG config directory, `$HOME/.config/fapolicy-analyzer/config.toml`.
 
-In older versions of the software, and in development environments, the file will be located under the XDG config directory `$HOME/.config/fapolicy-analyzer/config.toml`.
-
-Here is an example toml configuration file.
+An example toml configuration file
 
 ```
 [ui]
@@ -84,6 +82,21 @@ syslog_file_path = '/var/log/messages'
 data_dir = '/home/dev/.local/share/fapolicy-analyzer'
 ```
 
+### ui
+
+User interface configuration options
+
+- `initial_view` - the tool view the application loads into.  This can be set to one of `rules`, `trust`, `profiler`, "debug log", and "syslog".  If this option is not specified the default is the rules view.
+
+### system
+
+These options are for configuring the location of fapolicyd and other system resources.  The default options should remain unless in testing or debugging specific functionality.
+
+## application
+
+General application configuration entries.
+
+- `data_dir` - the location where application data such as backup files are stored.  Defaults to the XDG data directory.
 
 # Trust Administration
 
