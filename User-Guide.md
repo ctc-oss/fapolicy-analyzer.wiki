@@ -21,31 +21,27 @@ In the remainder of this document we will refer to the File Access Policy Analyz
 * Rules are defined as a list of first-match-win patterns that when matched to a file access request are used to allow or deny that request.
 * A File Access Policy is the union of trust and rules that provides the fapolicyd daemon the information it needs to make a decision whether to allow or deny a file access request.
 
-### Goals
+## Goals
 * Detect and resolve file trust discrepancies between the trusted system configuration and the actual system configuration.
 * Author file access rules using GUI components that make understanding and editing easier compared to a plain-text editor.
 * Analyze file access logs and display in GUI components simplifying navigation of events compared to reading the raw logs.
 * Diagnose file access policy issues and guide along path to resolution.
 * Reduce repetitively stressful operations with an ergonomic GUI.
 
-### Components
-
-This application consists of several GUI tools:
-
-1. Trust Administration
-2. Rule Administration
-3. Policy Profiling
-4. Log Analysis
-
 ---
 
 # Launching the application
+
+The RPM install will install a Desktop entry which can be launched like any other application shortcut (eg double click).
+
+If launching the application as an unprivileged user the system should present an elevation prompt requesting the users password 
+to execute the application as root.  This prompt is provided though integration with PolicyKit (polkit).
 
 The application entrypoint script is located at `/usr/sbin/fapolicy-analyzer` and can be executed as
 
 `sudo fapolicy-analyzer`
 
-This entrypoint script integrates PolicyKit (polkit) for privilege elevation allowing users to execute the application without the need for sudo.
+This entrypoint script integrates polkit for privilege elevation allowing users to execute the application without the need for sudo.
 
 When executing without sudo the polkit prompt will look something like
 
@@ -60,43 +56,42 @@ Password:
 
 At this point the user's password (not the root password) can be entered and the user may be elevated, dependent on the PolicyKit policy. 
 
-# Configuration
+# Tools
 
-The application uses a single toml file to provide the options that will be described in the following sections.
+This application consists of several GUI tools:
 
-This config file will be located under the XDG config directory, `$HOME/.config/fapolicy-analyzer/config.toml`.
+1. Trust Administration
+2. Rule Administration
+3. Policy Profiling
+4. Log Analysis
 
-An example toml configuration file
 
-```
-[ui]
-initial_view = 'rules'
-[system]
-rules_file_path = '/etc/fapolicyd/rules.d'
-trust_lmdb_path = '/var/lib/fapolicyd'
-system_trust_path = '/var/lib/rpm'
-trust_dir_path = '/etc/fapolicyd/trust.d'
-trust_file_path = '/etc/fapolicyd/fapolicyd.trust'
-syslog_file_path = '/var/log/messages'
-[application]
-data_dir = '/home/dev/.local/share/fapolicy-analyzer'
-```
+# Toolbars
 
-### ui
+![toolbar](images/toolbars.png)
 
-User interface configuration options
+The application is driven by two toolbars that are common to all screens.
 
-- `initial_view` - the tool view the application loads into.  This can be set to one of `rules`, `trust`, `profiler`, "debug log", and "syslog".  If this option is not specified the default is the rules view.
+The top section is the menu bar which provides access to global functionality such as switching tools, analyzing a log, or controlling the fapolicyd daemon.
 
-### system
+The bottom section is the context sensitive portion of the toolbar which contains actions for the current tool, such as validating rules, or controlling profiling.
 
-These options are for configuring the location of fapolicyd and other system resources.  The default options should remain unless in testing or debugging specific functionality.
+## Navigation
 
-## application
+The `Tool` menu item provides access to each of the major components of the application and users may switch freely between them, and will be prompted if any action should be taken before switching.
 
-General application configuration entries.
+## Analysis
 
-- `data_dir` - the location where application data such as backup files are stored.  Defaults to the XDG data directory.
+The `Analyze` menu item provides entrypoint to analyzing fapolicyd logs from each of the supported input sources.  Once clicked the user will be taken to the analyzer view 
+where they will be prompted for more information if required.
+
+## Daemon control
+
+The `Daemon` menu option provides control for the fapolicyd damone via DBUS.
+
+The status of the daemon will be shown in the status bar at the bottom of the application; green for active, red for stopped.
+
+---
 
 # Trust Administration
 
@@ -434,3 +429,42 @@ Upon reloading the saved session, the user's edit session can continue at the po
 
 ![fapa-anc-trust-session-loaded-cropped](https://user-images.githubusercontent.com/36828847/210443867-7d1cf0a7-515b-40f5-8f73-560c2397fb40.png)
 
+
+
+# Configuration
+
+The application uses a single toml file to provide the options that will be described in the following sections.
+
+This config file will be located under the XDG config directory, `$HOME/.config/fapolicy-analyzer/config.toml`.
+
+An example toml configuration file
+
+```
+[ui]
+initial_view = 'rules'
+[system]
+rules_file_path = '/etc/fapolicyd/rules.d'
+trust_lmdb_path = '/var/lib/fapolicyd'
+system_trust_path = '/var/lib/rpm'
+trust_dir_path = '/etc/fapolicyd/trust.d'
+trust_file_path = '/etc/fapolicyd/fapolicyd.trust'
+syslog_file_path = '/var/log/messages'
+[application]
+data_dir = '/home/dev/.local/share/fapolicy-analyzer'
+```
+
+### ui
+
+User interface configuration options
+
+- `initial_view` - the tool view the application loads into.  This can be set to one of `rules`, `trust`, `profiler`, "debug log", and "syslog".  If this option is not specified the default is the rules view.
+
+### system
+
+These options are for configuring the location of fapolicyd and other system resources.  The default options should remain unless in testing or debugging specific functionality.
+
+## application
+
+General application configuration entries.
+
+- `data_dir` - the location where application data such as backup files are stored.  Defaults to the XDG data directory.
