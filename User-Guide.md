@@ -45,17 +45,17 @@ The application entrypoint script is located at `/usr/sbin/fapolicy-analyzer` an
 
 `sudo fapolicy-analyzer`
 
-This entrypoint script integrates PolicyKit for privilege elevation allowing users to execute the application without the need for sudo.  Users may run without sudo which will present a prompt like
+This entrypoint script integrates PolicyKit (polkit) for privilege elevation allowing users to execute the application without the need for sudo.
+
+When executing without sudo the polkit prompt will look something like
 
 ```
-
 $ fapolicy-analyzer
 pkttyagent registering on the dbus...
 ==== AUTHENTICATING FOR org.freedesktop.policykit.exec ====
 Authentication is needed to run `/usr/bin/env' as the super user
 Authenticating as: root
 Password:
-
 ```
 
 At this point the user's password (not the root password) can be entered and the user may be elevated, dependent on the PolicyKit policy. 
@@ -69,10 +69,8 @@ This config file will be located under the XDG config directory, `$HOME/.config/
 An example toml configuration file
 
 ```
-
 [ui]
 initial_view = 'rules'
-
 [system]
 rules_file_path = '/etc/fapolicyd/rules.d'
 trust_lmdb_path = '/var/lib/fapolicyd'
@@ -80,10 +78,8 @@ system_trust_path = '/var/lib/rpm'
 trust_dir_path = '/etc/fapolicyd/trust.d'
 trust_file_path = '/etc/fapolicyd/fapolicyd.trust'
 syslog_file_path = '/var/log/messages'
-
 [application]
 data_dir = '/home/dev/.local/share/fapolicy-analyzer'
-
 ```
 
 ### ui
@@ -233,7 +229,6 @@ Can be split into multiple rule files by adding file markers as follows
 ```
 [01-my-rules.rules]
 allow perm=execute all : trust=1
-
 [02-my-rules.rules]
 deny perm=execute all : all
 ```  
