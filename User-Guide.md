@@ -104,19 +104,20 @@ When the analyzer is started the fapolicyd trust store is parsed and file locati
 
 The intent here is to clearly indicate the trusted/untrusted status of the file on disk. Untrusted status in the system trust view indicates that the file on disk has changed from what was installed by the originating RPM.
 
-![image](https://user-images.githubusercontent.com/1545372/203043945-4f51bf92-41a4-4bc7-bd21-b59c747e8c3b.png)
+![system-trust](images/trust-system.png)
 
 ### Available User Interactions
-1. Sort entries based on their trusted status.  T = Trusted, D = Discrepancy
-2. Sort entries based on the file modified time.
-3. Sort entries based on file name.
-4. Search for entries using the search field.
-5. Select entries and view the metadata displayed in the right hand columns
-  a. Path, hash, size in the fapolicyd database
-  b. Stat of actual file on disk
-  c. File trusted status summary
-6. Select one or more files with discrepancies and click the "Add to Ancillary Trust" button to create trust entries for them.
-7. Deploy changes to disk and apply to fapolicyd
+1. Deploy changes to disk and apply to fapolicyd.  Activated when deployable changes have been added.
+2. Switch the trut table between System and Ancillary
+3. Search for entries using the search field
+4. Sortable trust table with trusted status indicated by color and in the `Trust` column,  T/Green = Trusted, D/Red = Discrepancy
+5. Selected file as entered in the fapolicyd trust database
+6. Selected file as it exists on disk, ie the stat of the file on disk
+7. Summary of trust status as determined by the analyzer
+8. Untrusted file highlighted in red, can be selected and added to ancillary trust
+9. Select one or more files with discrepancies and click the "Add to Ancillary Trust" button to create trust entries for them
+10. Trust loading progress bar indicates the status of trust table being populated.
+    - This can take a while with larger trust databases, the progress bar will provide an accurate status.
 
 After adding trust entries the deployment options on the toolbar become active.  See the Deployment section for more details.
 
