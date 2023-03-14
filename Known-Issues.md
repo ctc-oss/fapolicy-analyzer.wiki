@@ -11,3 +11,5 @@ This page tracks highlights important items from the issue tracker that will imp
 4. Sym and hard links are not always handled correctly in the analyzer
     - Files may not be trusted, but the log event shows allowed.  This is due to fapolicyd following a link to the trusted file, where the analyzer does not. This results in a discrepancy in the displayed results.
     - This will be resolved in v1.1
+5. About dialog will not close
+    - Pressing Esc will usually take care of this
