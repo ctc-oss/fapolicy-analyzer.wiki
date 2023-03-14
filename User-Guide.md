@@ -448,7 +448,7 @@ Reducing disk access after starting is critical to providing a high level of res
 
 ## Start and Stop
 
-![image](https://user-images.githubusercontent.com/1545372/199082898-7b455f1d-9aa1-4d90-ae08-48086c0e5df2.png)
+![daemon-control](images/daemon-menu.png)
 
 ---
 
