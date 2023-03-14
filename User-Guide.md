@@ -421,7 +421,7 @@ After a deployment to disk is completed the user will be presented with a dialog
 There is a 30 second count down during which time you may test the system for functionality.  If the dialog does not receive a 
 confirmation that the changes should be kept in place, the changes deployed to disk will rollback to the previous state.
 
-![image](https://user-images.githubusercontent.com/1545372/203081980-434f25c4-8022-44ae-a2fd-89bc464e9e30.png)
+![keep-these-changes](images/deploy-keep.png)
 
 1. Status message indicating the deployment was successful
 2. Modal dialog that allows selection up to when the timer expires
