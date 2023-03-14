@@ -323,10 +323,10 @@ The ouput view also shows the path to the temporary file containing the log in t
 
 # Policy Analyzer
 
-The Policy Analyzer tool displays a three column faceted view that allows for graphical browsing of a fapolicyd event log.  The three column configuration represents data from a log entry per line,
-with the columns representing the user/group, subject, object.
+The Policy Analyzer tool displays a three column faceted view that allows one to quickly drill into a fapolicyd event log. The three column configuration represents data from a log entry split across
+the user/group, subject part, and object part.  Each line representing a single log entry.
 
-![image](https://user-images.githubusercontent.com/1545372/203081315-b141721f-3732-444f-b888-c5ed63117f60.png)
+![analyzer](images/analyzer.png)
 
 The first two columns are reversible, allowing the user to use a starting perspective of either user/group or subject.  The double arrow button within the first column header flips the perspective.
 
@@ -334,17 +334,45 @@ Each column contains a search field to perform filtering of entries.  There are 
 
 ### Available User Interactions
 1. Deploy changes to disk and apply to fapolicyd
-2. Refresh the data display based on the original source
-3. Filter the User / Group column based on text content
-4. Perspective switch between the User / Group and Subject
-5. Filter the Subject display based on text content
-6. Filter the Object display based on text content
-7. Metadata for selected User / Group
-8. Stat output for selected Subject
-9. Stat output for selected Object
-10. Right click operations
-  a. Reconcile trust discrepancy
-  b. Jump to rule view
+2. Refresh the data display from the event source
+3. Adjust the time to filter events by
+4. User / Group column contains a filter field and lists the system user/groups entries. Selection here will filter the Subject column.
+5. Subject column contains a filter field and list of subjects associated to the selected user/group:  Display the subject of the log event, selection here filters the Object column.
+6. Object column contains a filter field and list of objects associated to the selected subject.
+7. User and Group selection controls the display of the Subject tab.
+8. Perspective switch between the User / Group and Subject.  Switches the first column between user/group or Subject. 
+
+
+### Subject display
+
+![subject-display](images/analyzer-subject.png)
+
+The Trust column indicates the trust source of the subject, System Trust (ST), Ancillary Trust (AT), or Untrusted (U).
+
+The Access column indicates a rollup of access decisions across all objects associated to this call, all Allowed (A), Partially allowed (P), all Denied (D).
+
+The file is the path to the Subject as literally indicated in the log source.
+
+The row color also indicates a rollup of access decisions across all objects associated to this call where Green indicates all objects were approved, Red is all objects were denied, Yellow is mixed approvals.
+
+
+### Object display
+
+![object-display](images/analyzer-object.png)
+
+The Rule column indicates the rule number that generated the logged event.
+
+The Trust column indicates the trust source of the object, System Trust (ST), Ancillary Trust (AT), or Untrusted (U).
+
+The row color also indicates trust status where Green indicates trusted and allowed, Red is denied, Yellow is allowed but unknown.
+
+The Perm column indicates the requested permission of the access in the logged event. This will be one of "open" or "execute".
+
+Access indicates the decision made by fapolicyd, Allowed (A) or Denied (D).
+
+The File column is the path to the object as literally indicated in the log source.
+
+Note: There is a known issue with the analyzer not following links which creates a discrepancy in the log dislpay.  This will be resolved in v1.1
 
 ### Reconciling trust
 
