@@ -464,7 +464,7 @@ At any point between deployments, a user can save their current work on the host
 
 In either of those scenarios, the File Choser dialog will be displayed. Navigate to the desired directory and specify the filename:
 
-![fapa-anc-trust-save-session-cropped](https://user-images.githubusercontent.com/36828847/210442257-eb8e224e-bcf3-453a-bce3-e375f7d823c8.png)
+![session-saving](images/session-picker-save.png)
 
 Note that there is a known issue where the analyzer session file's default file suffix (json) is not correctly set, affecting the files displayed within both the `Save As` and `Open` File Chooser dialogs.
 Additionally, the default `json` suffix is not automatically appended to the saved session file.
@@ -481,7 +481,7 @@ To restore a previously saved user session the user can invoke the `Open` file o
 
 And as mentioned in the note above, set the `File Chooser` dialog's display filter option to `Any files` in order to see the filesystems's files as the user navigates to the desired saved session file.
 
-![fapa-anc-trust-session-open-any-cropped](https://user-images.githubusercontent.com/36828847/210453436-f2ed5c02-05e4-4184-819c-de042c431f36.png)
+![session-pick-file](images/session-picker-open.png)
 
 Upon reloading the saved session, the user's edit session can continue at the point of the prior session save:
 
