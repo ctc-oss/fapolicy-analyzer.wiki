@@ -460,7 +460,7 @@ User sessions with undeployed operations can be saved either explicitly by the u
 
 At any point between deployments, a user can save their current work on the host system through the File menu: `Session > Save` or `Session > Save As...` with the former's operation identical to the latter's for the first save operation.
 
-![fapa-anc-trust-add-file-save-cropped](https://user-images.githubusercontent.com/36828847/210442176-5aeb1935-b7b2-4c59-8b9f-c3d3340c5f88.png)
+![session-saving](images/session-save.png)
 
 In either of those scenarios, the File Choser dialog will be displayed. Navigate to the desired directory and specify the filename:
 
@@ -477,7 +477,7 @@ operation of the analyzer.
 
 To restore a previously saved user session the user can invoke the `Open` file operation via the `Session > Open` menu item:
 
-![fapa-anc-trust-restart-cropped](https://user-images.githubusercontent.com/36828847/210442589-1dc8aa76-48d5-427f-bcbd-7ef5ea0654a4.png)
+![session-pre-restore](images/session-prerestore.png)
 
 And as mentioned in the note above, set the `File Chooser` dialog's display filter option to `Any files` in order to see the filesystems's files as the user navigates to the desired saved session file.
 
@@ -485,7 +485,7 @@ And as mentioned in the note above, set the `File Chooser` dialog's display filt
 
 Upon reloading the saved session, the user's edit session can continue at the point of the prior session save:
 
-![fapa-anc-trust-session-loaded-cropped](https://user-images.githubusercontent.com/36828847/210443867-7d1cf0a7-515b-40f5-8f73-560c2397fb40.png)
+![session-restored](images/session-restored.png)
 
 
 
