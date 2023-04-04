@@ -18,12 +18,7 @@ Task and issue specific observations and notes.
 
 ## Environment setup
 
-### Ubuntu 20.04
-```
-apt install -y python3.9 python3.9-dev
-pipenv --python 3.9
-```
-### Fedora 34
+### Fedora 34 through 38
 Depending on the state of your system in terms of currently installed packages, you may or may not need to install the following:
 ```
 curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh
@@ -31,8 +26,15 @@ sudo dnf install -y python-devel # python 3.9.+ is the default
 sudo dnf install -y cairo cairo-devel python3-wheel gcc zlib-devel bzip2 bzip2-devel \
   readline-devel sqlite sqlite-devel openssl-devel tk-devel git python3-cairo-devel \
   cairo-gobject-devel gobject-introspection-devel dbus-devel gtksourceview3 Xvfb
-pip install pipenv --user
+pip install pipenv --user  # If your system Python version is >=3.7 see the note below.
 ```
+
+**Note:** The current version of `pipenv` requires your system version of Python to be `>=3.7`. Since the `fapolicy-analyzer` project supports RHEL8 and its default Python version of `3.6`, in order to configure a virtualenv that uses `3.6`, an older release of `pipenv` can be installed with the following:
+
+```
+pip install pipenv==2022.8.5
+```
+
 Install the `fapolicyd` daemon and add your non-root development user to the fapolicyd group. You won't be able to deploy your trust changes nor start or stop the daemon directly, but the application will run. The daemon will need to be executed at least once to create 
 ```
 sudo dnf install fapolicyd
