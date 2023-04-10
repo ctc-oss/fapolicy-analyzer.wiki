@@ -45,11 +45,11 @@ The RPM install will install a Desktop entry for the analyzer, which can be laun
 If launching the application as an unprivileged user the system should present an elevation prompt requesting the users password 
 to execute the application as root.  This prompt is provided though integration with PolicyKit (polkit).
 
-Launcing the analyzer from the command line can be done as
+Launching the analyzer from the command line can be done as
 
 `sudo fapolicy-analyzer`
 
-This entrypoint script integrates polkit for privilege elevation allowing users to execute the application without the need for sudo.
+This entry point script integrates polkit for privilege elevation allowing users to execute the application without the need for sudo.
 
 When executing without sudo the polkit prompt will look something like
 
@@ -93,12 +93,11 @@ The `Tool` menu item provides access to each of the major components of the appl
 
 ## Analysis
 
-The `Analyze` menu item provides entrypoint to analyzing fapolicyd logs from each of the supported input sources.  Once clicked the user will be taken to the analyzer view 
-where they will be prompted for more information if required.
+The `Analyze` menu item provides entry point to analyzing fapolicyd logs from each of the supported input sources.  Once clicked the user will be taken to the analysis view where they will be prompted for more information depending on the type of analysis being performed.
 
 ## Daemon control
 
-The `Daemon` menu option provides control for the fapolicyd damone via DBUS.
+The `Daemon` menu option provides control for the fapolicyd daemon via DBUS.
 
 The status of the daemon will be shown in the status bar at the bottom of the application; green for active, red for stopped.
 
@@ -112,11 +111,9 @@ The status of the daemon will be shown in the status bar at the bottom of the ap
 The term "system trust" refers to an immutable list of trusted files sourced from the RPM database on the host machine. This trust is updated when fapolicyd starts or receives a reload signal,
 at which time the RPM database is parsed and filtered, and applicable entries are used to populate the fapolicyd trust store.
 
-When the analyzer is started the fapolicyd trust store is parsed and file locations on disk are checked against the expected size and sha256 hashes to determin trusted/untrusted status.
-The trust administration view highlights the untrusted files in red while trusted are in green.
+When the analyzer is started the fapolicyd trust store is parsed and file locations on disk are checked against the expected size and sha256 hashes to determine trusted/untrusted status. The trust administration view highlights the untrusted files in red while trusted are in green.
 
-The intent here is to clearly indicate the trusted/untrusted status of the file on disk. Untrusted status in the system trust view indicates that the file on disk has changed from what
-was installed from the RPM.
+The intent here is to clearly indicate the trusted/untrusted status of the file on disk. Untrusted status in the system trust view indicates that the file on disk has changed from what was installed from the RPM.
 
 ![system-trust](images/trust-system.png)
 
@@ -127,7 +124,7 @@ was installed from the RPM.
 4. Sortable trust table with trusted status indicated by color and in the `Trust` column,  T/Green = Trusted, D/Red = Discrepancy
 5. Selected file as entered in the fapolicyd trust database
 6. Selected file as it exists on disk, ie the stat of the file on disk
-7. Summary of trust status as determined by the analyzer
+7. Summary of trust status as determined by disk analysis
 8. Untrusted file highlighted in red, can be selected and added to ancillary trust
 9. Select one or more files with discrepancies and click the "Add to Ancillary Trust" button to create trust entries for them
 10. Trust loading progress bar indicates the status of trust table being populated.
@@ -173,7 +170,6 @@ When new trust entries are added there is currently no way to direct it to a tru
 
 This configuration for trust.d is specified in the `config.toml`.
 
-
 ---
 
 # Rules Administration
@@ -217,7 +213,7 @@ annotations are inserted into the text view that identify file breaks.  These an
 
 ## File markers
 
-The file delimeters in the editor are referred to as file markers.  These annotate the content of the editor to inform it where to break files when writing to disk.
+The file delimiters in the editor will be referred to as _file markers_.  The file markers annotate the content of the editor to inform it where to break files when writing to disk.
 
 
 File markers consist of the file name wrapped in square braces
