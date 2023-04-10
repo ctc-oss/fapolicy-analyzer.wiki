@@ -299,11 +299,14 @@ So if all markers were to be removed, the content in the editor would be saved u
 6. Display the results in the output view
 7. Load the logs into the Policy Analyzer upon request
 
-## Configuring a profiler session
+## Configuring the profiler
 
 The profile execution is configured similarly to a launch profile in an IDE.  Provide the target, args, working directory, and environment variables.  Additionally we support the ability to run as a different user.
 
-The arguments are validated prior to execution to prevent stopping the systemd fapolicyd service unnecessarily. 
+The working directory for the execution will be defined using the following rules:
+1. Use the directory specified in the profiler GUI _Working Directory_ field, if specified
+2. Use the home directory of the user specified in the profiler GUI _Run as user_ field, if specified
+3. Use the root user home directory
 
 ## Profiling an application
 
