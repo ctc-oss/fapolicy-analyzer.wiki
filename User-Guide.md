@@ -525,3 +525,7 @@ These options are for configuring the location of fapolicyd and other system res
 General application configuration entries.
 
 - `data_dir` - the location where application data such as backup files are stored.  Defaults to the XDG data directory.
+
+
+### Useful Links
+- https://github.com/ctc-oss/fapolicy-analyzer
