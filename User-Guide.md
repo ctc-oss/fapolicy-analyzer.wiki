@@ -9,10 +9,6 @@ A graphical user interface (GUI) tool that assists with operation and maintenanc
 
 In the remainder of this document we will refer to the File Access Policy Analyzer as the _analyzer_.
 
-## Versions
-
-- v0.6.8 - Beta release, functional with some [known issues](https://github.com/ctc-oss/fapolicy-analyzer/wiki/Known-Issues). Available on Fedora and EPEL 8.
-- v1.0.0 RC - Stable release. Available from [GitHub releases](https://github.com/ctc-oss/fapolicy-analyzer/releases).
 
 ## Terminology
 
@@ -308,15 +304,15 @@ The working directory for the execution will be defined using the following rule
 
 The start and stop buttons on the toolbar will control the profiling process.
 
-![profiler-outout](images/profiler-crop1.png)
+![profiler-output](images/profiler-crop1.png)
 
 The output view will display the process id (PID), timer, and diagnostic messages while the profiler is executing the target.
 
 ## Analyzing after profiling
 
-The Policy Analysis can be exected by clicking the analyze button on the toolbar once the profiler session has ended.
+The Policy Analysis can be executed by clicking the analyze button on the toolbar once the profiler session has ended.
 
-The ouput view also shows the path to the temporary file containing the log in the case where there are other uses for it.
+The output view also shows the path to the temporary file containing the log in the case where there are other uses for it.
 
 ---
 
@@ -348,11 +344,11 @@ Each column contains a search field to perform filtering of entries.  There are 
 
 The Trust column indicates the trust source of the subject, System Trust (ST), Ancillary Trust (AT), or Untrusted (U).
 
-The Access column indicates a rollup of access decisions across all objects associated to this call, all Allowed (A), Partially allowed (P), all Denied (D).
+The Access column indicates a roll up of access decisions across all objects associated to this call, all Allowed (A), Partially allowed (P), all Denied (D).
 
 The file is the path to the Subject as literally indicated in the log source.
 
-The row color also indicates a rollup of access decisions across all objects associated to this call where Green indicates all objects were approved, Red is all objects were denied, Yellow is mixed approvals.
+The row color also indicates a roll up of access decisions across all objects associated to this call where Green indicates all objects were approved, Red is all objects were denied, Yellow is mixed approvals.
 
 
 ### Object display
@@ -371,7 +367,7 @@ Access indicates the decision made by fapolicyd, Allowed (A) or Denied (D).
 
 The File column is the path to the object as literally indicated in the log source.
 
-Note: There is a known issue with the analyzer not following links which creates a discrepancy in the log dislpay.  This will be resolved in v1.1
+Note: There is a known issue with the analyzer not following links which creates a discrepancy in the log display.  This will be resolved in v1.1
 
 ### Reconciling trust
 
@@ -440,7 +436,7 @@ It is important to consider that simply loading the application is not enough.  
     - Icons
     - UI definitions
     - Configuration
-- Communicate with systemd using DBUS, avoiding calls that access the file system (eg systemctl)
+- Communicate with systemd using DBUS, avoiding calls that access the file system (e.g. systemctl)
 
 Reducing disk access after starting is critical to providing a high level of resiliency and control in the case of fapolicyd limiting access.
 
@@ -461,7 +457,7 @@ At any point between deployments, a user can save their current work on the host
 
 ![session-saving](images/session-save.png)
 
-In either of those scenarios, the File Choser dialog will be displayed. Navigate to the desired directory and specify the filename:
+In either of those scenarios, the File Chooser dialog will be displayed. Navigate to the desired directory and specify the filename:
 
 ![session-saving](images/session-picker-save.png)
 
@@ -478,7 +474,7 @@ To restore a previously saved user session the user can invoke the `Open` file o
 
 ![session-pre-restore](images/session-prerestore.png)
 
-And as mentioned in the note above, set the `File Chooser` dialog's display filter option to `Any files` in order to see the filesystems's files as the user navigates to the desired saved session file.
+And as mentioned in the note above, set the `File Chooser` dialog display filter option to `Any files` in order to see the files as the user navigates to the desired saved session file.
 
 ![session-pick-file](images/session-picker-open.png)
 
