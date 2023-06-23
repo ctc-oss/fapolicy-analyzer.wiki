@@ -4,7 +4,9 @@ The core artifact for this project is the RPM, as such the GitHub release proces
 
 The workflow executes on every PR and push to master to guarantee that the RPM build process has not been disturbed.
 
-todo;; add note on integration testing the RPM installation
+### Integration testing of RPM builds
+
+Currently there is an install validation stage in the workflow to ensure the produced RPM will install.  This validates both the RPM packaging and runtime dependency availability. 
 
 ### Releasing is a semi-automated process
 
@@ -24,17 +26,14 @@ In the workflow `github.ref` is checked against these patterns:
 |is prerelease|`refs/tags/v0`| starts with |
 |is prerelease|`rc`| contains |
 
-## Creating tags
+## Creating tags (since v1.0)
 
-Tags should only be created on a release branch, never in master.
+Release Candidate (RC) tags should be created on a release branch.  The release branch is typically named `release/X.X.X`.
 
-For example for v0.2.0
+Final release tags should always be made on the master branch and only on the master branch.  The release tag should be in the form of `vX.X.X`.
 
-1. Create release branch
-2. Update versions and other static settings for the release 
-3. Commit
-4. Tag v0.2.0-rc1
-5. Continue to develop and tag RCs
-6. Tag v0.2.0
-7. Delete branch
-8. Patches to v0.2.0 can be branched from the previous tag, updated, tagged, deleted.
+There are no guarantees to how long a RC release will be preserved, however the RC tag should be preserved indefinitely.
+
+### Fedora release process
+
+The GitHub release is the authoritative source of binary artifacts.  The Fedora workflow begins only after the GitHub CI workflow successfully produces the binaries, publishes the release, and an admin publishes the release.  At this point the spec and binary artifacts can be moved into the RPM repository and Koji builds can begin.
