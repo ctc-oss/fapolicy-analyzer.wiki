@@ -523,7 +523,26 @@ General application configuration entries.
 - `data_dir` - the location where application data such as backup files are stored.  Defaults to the XDG data directory.
 
 
-### Useful Links
+## Auditd configuration
+
+The rules found in `/usr/share/audit/sample-rules/43-module-load.rules` will initialize auditd for fanotify reporting
+
+A naive configuration can be tested like this
+
+```
+cp /usr/share/audit/sample-rules/43-module-load.rules /etc/audit/rules.d
+<reboot>
+cat /etc/audit/rules.d
+-a always,exit -F arch=b32 -S init_module,finit_module -F key=module-load
+-a always,exit -F arch=b64 -S init_module,finit_module -F key=module-load
+-a always,exit -F arch=b32 -S delete_module -F key=module-unload
+-a always,exit -F arch=b64 -S delete_module -F key=module-unload
+```
+
+Sample the log with `ausearch --start today -m fanotify`.
+
+
+# Useful Links
 - https://github.com/ctc-oss/fapolicy-analyzer
 - https://src.fedoraproject.org/rpms/fapolicy-analyzer
 - https://bodhi.fedoraproject.org/updates/?packages=fapolicy-analyzer
