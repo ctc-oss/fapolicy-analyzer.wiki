@@ -391,9 +391,11 @@ The required format for syslog entries must be added to the fapolicyd configurat
 
 `syslog_format = rule,dec,perm,uid,gid,pid,exe,:,path,ftype,trust`
 
-### Kernel Audit log (libaudit) 
+### Kernel Audit log
 
-Future: Analyzing kernel audit log entries will be added to a future release, tracked in [issue #294](https://github.com/ctc-oss/fapolicy-analyzer/issues/294)
+Analyzing events directly from the kernel audit log entries is currently supported on Fedora 39 and newer and available using the `Analyze > Audit` menu item. This requires a >= 6.3 kernel, Audit >= 3.1, and fapolicyd >= 1.2.
+
+This feature will be enabled in RHEL 8/9 as it the required kernel patch becomes available on those platforms.
 
 ---
 
