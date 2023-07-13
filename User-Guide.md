@@ -5,7 +5,7 @@ File Access Policy Analyzer
 
 ## What is the File Access Policy Analyzer?
 
-A graphical user interface (GUI) tool that assists with operation and maintenance of the File Access Policy Daemon (fapolicyd).
+A graphical user interface (GUI) tool that assists with configuration and management of the File Access Policy Daemon (fapolicyd).
 
 In the remainder of this document we will refer to the File Access Policy Analyzer as the _analyzer_.
 
