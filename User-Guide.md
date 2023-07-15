@@ -7,6 +7,13 @@ File Access Policy Analyzer
 
 A graphical user interface (GUI) tool that assists with configuration and management of the File Access Policy Daemon (fapolicyd).
 
+The capability is organized into four main functional areas:
+
+1. Editing rules, with validation and syntax highlighting
+2. Analyzing trust differences between what fapolicyd believes and what exists on disk
+3. Analyzing fapolicyd logs to understand fapolicyd runtime behavior
+4. Analyzing disk access by profiling application execution
+
 In the remainder of this document we will refer to the File Access Policy Analyzer as the _analyzer_.
 
 
@@ -367,7 +374,7 @@ Access indicates the decision made by fapolicyd, Allowed (A) or Denied (D).
 
 The File column is the path to the object as literally indicated in the log source.
 
-Note: There is a known issue with the analyzer not following links which creates a discrepancy in the log display.  This will be resolved in v1.1
+Note: There is a known issue with the analyzer not following links which creates a discrepancy in the log display.  This will be resolved in v1.2
 
 ### Reconciling trust
 
