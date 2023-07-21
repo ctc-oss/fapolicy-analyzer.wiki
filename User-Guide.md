@@ -539,7 +539,7 @@ The rules found in `/usr/share/audit/sample-rules/43-module-load.rules` will ini
 A naive configuration can be tested like this
 
 ```
-cp /usr/share/audit/sample-rules/43-module-load.rules /etc/audit/rules.d
+cp /usr/share/audit/sample-rules/43-module-load.rules /etc/audit/rules.d/audit.rules
 <reboot>
 cat /etc/audit/audit.rules
 -a always,exit -F arch=b32 -S init_module,finit_module -F key=module-load
