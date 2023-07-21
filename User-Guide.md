@@ -541,7 +541,7 @@ A naive configuration can be tested like this
 ```
 cp /usr/share/audit/sample-rules/43-module-load.rules /etc/audit/rules.d
 <reboot>
-cat /etc/audit/rules.d
+cat /etc/audit/audit.rules
 -a always,exit -F arch=b32 -S init_module,finit_module -F key=module-load
 -a always,exit -F arch=b64 -S init_module,finit_module -F key=module-load
 -a always,exit -F arch=b32 -S delete_module -F key=module-unload
