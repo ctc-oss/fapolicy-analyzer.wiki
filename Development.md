@@ -18,7 +18,23 @@ Task and issue specific observations and notes.
 
 ## Environment setup
 
+### Fedora 38 - Tested 8/15/23
+
+The current Pipfile specifies Python3.6 which is the shipped version of Python on the supported RHEL8 platform, however developing over Python 3.6 is become more difficult due to the fact that a number of virtual environment tools and modules no longer support 3.6. Modifying the Pipfile to specify Python3.10 eliminated a number of Python 3.6 setup dependency issues with no observed issues to this point in time.
+
+Depending on the state of your system in terms of currently installed packages, you may or may not need to install the following:
+
+```
+curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh
+sudo dnf install -y python-devel # python 3.9.+ is the default
+sudo dnf install -y cairo cairo-devel python3-wheel pipenv gcc zlib-devel bzip2 bzip2-devel \
+  readline-devel sqlite sqlite-devel openssl-devel tk-devel git python3-cairo-devel webkit2gtk4.0 \
+  cairo-gobject-devel gobject-introspection-devel dbus-devel audit-libs-devel clang gtksourceview3 Xvfb
+```
+
 ### Fedora 34 through 37
+The following was current with the state of the github repo at the time of its writing. These instructions have not been recently tested with the current repo and as such should be considered as a rough guideline. For instance, one recent feature, the embedded help system, has a dependency of the `webkit2gtk4.0` package that is not in the following `dnf install` package list instructions. It was omitted ince its availability and/or compatibility with other packages on the target platforms has not been verified.
+
 Depending on the state of your system in terms of currently installed packages, you may or may not need to install the following:
 ```
 curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh
@@ -33,17 +49,6 @@ pip install pipenv --user  # If your system Python version is >=3.7 see the note
 
 ```
 pip install pipenv==2022.8.5
-```
-### Fedora 38 - Tested 8/15/23
-The current Pipfile specifies Python3.6 which is the shipped version of Python on the supported RHEL8 platform, however developing over Python 3.6 is become more difficult due to the fact that a number of virtual environment tools and modules no longer support 3.6. Modifying the Pipfile to specify Python3.10 eliminated a number of Python 3.6 setup dependency issues with no observed issues to this point in time.
-
-Depending on the state of your system in terms of currently installed packages, you may or may not need to install the following:
-```
-curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh
-sudo dnf install -y python-devel # python 3.9.+ is the default
-sudo dnf install -y cairo cairo-devel python3-wheel pipenv gcc zlib-devel bzip2 bzip2-devel \
-  readline-devel sqlite sqlite-devel openssl-devel tk-devel git python3-cairo-devel webkit2gtk4.0 \
-  cairo-gobject-devel gobject-introspection-devel dbus-devel audit-libs-devel clang gtksourceview3 Xvfb
 ```
 
 ## Install the `fapolicyd`
