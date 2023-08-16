@@ -33,7 +33,7 @@ sudo dnf install -y cairo cairo-devel python3-wheel pipenv gcc zlib-devel bzip2 
 ```
 
 ### Fedora 34 through 37
-The following was current with the state of the github repo at the time of its writing. These instructions have not been recently tested with the current repo and as such should be considered as a rough guideline. For instance, one recent feature, the embedded help system, has a dependency of the `webkit2gtk4.0` package that is not in the following `dnf install` package list instructions. It was omitted ince its availability and/or compatibility with other packages on the target platforms has not been verified.
+The following was current with the state of the github repo at the time of its writing. These instructions have not been recently tested with the current repo and as such should be considered as a rough guideline. For instance, one recent feature, the embedded help system, has a dependency on the `webkit2gtk4.0` package that is not in the following `dnf install` package list instructions. It was omitted since its availability and/or compatibility with other packages on the target platforms has not been verified.
 
 Depending on the state of your system in terms of currently installed packages, you may or may not need to install the following:
 ```
