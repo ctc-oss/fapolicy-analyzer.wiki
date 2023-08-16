@@ -18,7 +18,7 @@ Task and issue specific observations and notes.
 
 ## Environment setup
 
-### Fedora 34 through 38
+### Fedora 34 through 37
 Depending on the state of your system in terms of currently installed packages, you may or may not need to install the following:
 ```
 curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh
@@ -34,7 +34,19 @@ pip install pipenv --user  # If your system Python version is >=3.7 see the note
 ```
 pip install pipenv==2022.8.5
 ```
+### Fedora 38 - Tested 8/15/23
+The current Pipfile specifies Python3.6 which is the shipped version of Python on the supported RHEL8 platform, however developing over Python 3.6 is become more difficult due to the fact that a number of virtual environment tools and modules no longer support 3.6. Modifying the Pipfile to specify Python3.10 eliminated a number of Python 3.6 setup dependency issues with no observed issues to this point in time.
 
+Depending on the state of your system in terms of currently installed packages, you may or may not need to install the following:
+```
+curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh
+sudo dnf install -y python-devel # python 3.9.+ is the default
+sudo dnf install -y cairo cairo-devel python3-wheel pipenv gcc zlib-devel bzip2 bzip2-devel \
+  readline-devel sqlite sqlite-devel openssl-devel tk-devel git python3-cairo-devel webkit2gtk4.0 \
+  cairo-gobject-devel gobject-introspection-devel dbus-devel audit-libs-devel clang gtksourceview3 Xvfb
+```
+
+## Install the `fapolicyd`
 Install the `fapolicyd` daemon and add your non-root development user to the fapolicyd group. You won't be able to deploy your trust changes nor start or stop the daemon directly, but the application will run. The daemon will need to be executed at least once to create 
 ```
 sudo dnf install fapolicyd
