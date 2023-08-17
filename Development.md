@@ -20,7 +20,14 @@ Task and issue specific observations and notes.
 
 ### Fedora 38 - Tested 8/15/23
 
-The current Pipfile specifies Python3.6 which is the shipped version of Python on the supported RHEL8 platform, however developing over Python 3.6 is become more difficult due to the fact that a number of virtual environment tools and modules no longer support 3.6. Modifying the Pipfile to specify Python3.10 eliminated a number of Python 3.6 setup dependency issues with no observed issues to this point in time.
+The current Pipfile specifies Python3.6 which is the shipped version of Python on the supported RHEL8 platform, however developing over Python 3.6 is become more difficult due to the fact that a number of virtual environment tools and modules no longer support 3.6. 
+
+Modifying the Pipfile to specify Python3.10 eliminated a number of Python 3.6 setup dependency issues with no observed issues to this point in time. If you decide to got this route, install the following `python3.10` packages:
+
+```
+sudo dnf install python3.10
+sudo dnf install python3.10-devel
+```
 
 Depending on the state of your system in terms of currently installed packages, you may or may not need to install the following:
 
