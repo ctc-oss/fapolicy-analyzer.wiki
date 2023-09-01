@@ -62,7 +62,7 @@ pip install pipenv==2022.8.5
 Install the `fapolicyd` daemon and add your non-root development user to the fapolicyd group. You won't be able to deploy your trust changes nor start or stop the daemon directly, but the application will run. The daemon will need to be executed at least once to create 
 ```
 sudo dnf install fapolicyd
-sudo usermod -a -G fapolicyd development_user
+sudo usermod -a -G fapolicyd <development_user>
 
 # Set the fapolicyd daemon to run in permissive mode. Modify /usr/lib/systemd/system/fapolicyd.service:
 # ExecStart=/usr/sbin/fapolicyd --permissive
