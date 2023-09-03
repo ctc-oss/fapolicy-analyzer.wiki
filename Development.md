@@ -16,7 +16,7 @@ Various development resources.
 Task and issue specific observations and notes.
 - [polkit Integration](fapa_polkit_integration)
 
-## Environment setup
+## Development Environment setup
 
 ### Fedora 38 - Tested 8/15/23
 
@@ -58,7 +58,7 @@ pip install pipenv --user  # If your system Python version is >=3.7 see the note
 pip install pipenv==2022.8.5
 ```
 
-## Install the `fapolicyd`
+### Install the `fapolicyd`
 Install the `fapolicyd` daemon and add your non-root development user to the fapolicyd group. You won't be able to deploy your trust changes nor start or stop the daemon directly, but the application will run. The daemon will need to be executed at least once to create 
 ```
 sudo dnf install fapolicyd
@@ -71,10 +71,21 @@ sudo <your choice of editor> /usr/lib/systemd/system/fapolicyd.service
 # Start the daemon
 sudo systemctl start fapolicyd.service
 ```
+
+### Clone the github fapolicy-analyzer repo 
+
+> $ git clone https://github.com/ctc-oss/fapolicy-analyzer.git
+
 ### Starting the virtual environment and fapolicy-analyzer
 Note: In order for the fapolicy-analyzer to execute in a development environment as a non-root user, the rust layer must be built with the xdg feature. From the PR !901:
 
 `To use XDG in a development environment ensure the FEATURES file is present in the root of the workspace and add a line for xdg to it.`
+
+Consequently, echo `xdg` into the `FEATURES` file at the root of your repo tree.
+```
+$ cd fapolicy-analyzer
+$ echo xdg > FEATURES
+```
 
 A make based command driver has been added to the project which provides a set of targets to invoke common development tasks. To install required python packages, build the bindings, and start the virtual environment execute the following:
 ```
