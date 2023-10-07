@@ -71,14 +71,14 @@ There are additional options that can be passed through the command line, use th
 
 # Tools
 
-This application consists of four primary tools
+This application consists of four file access policy analysis tools
 
 1. Trust Administration
 2. Rule Administration
 3. Policy Profiling
 4. Log Analysis
 
-In addition the application offers an interface to control the fapolicyd service via DBUS.
+In addition the application offers an interface to configure and control the fapolicyd service via DBUS.
 
 # Toolbars
 
@@ -86,9 +86,9 @@ The analyzer is driven by two toolbars that are common to all screens.
 
 ![toolbar](images/toolbars.png)
 
-The top section is the menu bar which provides access to global functionality such as switching tools, analyzing a log, or controlling the fapolicyd daemon.
+The menu bar (top) provides access to global functionality such as switching tools, analyzing a log, or controlling the fapolicyd daemon.
 
-The bottom section is the context-sensitive portion of the toolbar which contains actions for the current tool, such as validating rules, or controlling profiling.
+The ribbon bar (bottom) is the context-sensitive portion of the toolbar which contains actions for the current tool, such as validating rules, or controlling profiling.
 
 ## Navigation
 
@@ -100,7 +100,7 @@ The `Analyze` menu item provides entry point to analyzing fapolicyd logs from ea
 
 ## Daemon control
 
-The `Daemon` menu option provides control for the fapolicyd daemon via DBUS.
+The `Daemon` menu allows starting and stopping the fapolicyd daemon via DBUS. The config option loads the fapolicyd configuration file editor. 
 
 The status of the daemon will be shown in the status bar at the bottom of the application; green for active, red for stopped.
 
@@ -179,7 +179,7 @@ This configuration for trust.d is specified in the `config.toml`.
 
 ## Rule Editor
 
-The GUI contains a text based rule editor that provides text highlighting and rules.d flattening to improve the rule editing experience.
+The GUI contains a text based rule editor that provides text highlighting and rules.d flattening to improve the rule editing experience. The rule text is checked syntactically and semantically by parsers and linters that provide the user with feedback when issues are found. 
 
 ![rules-editor](images/rules-editor.png)
 
@@ -454,6 +454,19 @@ Reducing disk access after starting is critical to providing a high level of res
 
 ![daemon-control](images/daemon-menu.png)
 
+
+## Configuration
+
+The GUI contains a text based fapolicyd configuration editor that provides text highlighting to improve the config editing experience. The config text is checked syntactically to ensure valid configuration syntax is deployed to the system.
+
+Errors encountered in the configuration will be displayed in the bottom pane of the configuration view.
+
+![daemon-config](images/daemon-config.png)
+
+1. Deploy changes to disk and apply to fapolicyd
+2. Edit config text, with syntax highlighting
+3. Display messages from the configuration validation
+
 ---
 
 # Session management
@@ -492,8 +505,7 @@ Upon reloading the saved session, the user's edit session can continue at the po
 ![session-restored](images/session-restored.png)
 
 
-
-# Configuration
+# Analyzer Configuration
 
 The application uses a single toml file to provide the options that will be described in the following sections.
 
