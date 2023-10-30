@@ -457,7 +457,7 @@ Reducing disk access after starting is critical to providing a high level of res
 
 ## Configuration
 
-The GUI contains a text based fapolicyd configuration editor that provides text highlighting to improve the config editing experience. The config text is checked syntactically to ensure valid configuration syntax is deployed to the system.
+The GUI contains a fapolicyd configuration editor with integrated syntax checking. This tool ensures that only valid configuration is deployed to the system.
 
 Errors encountered in the configuration will be displayed in the bottom pane of the configuration view.
 
