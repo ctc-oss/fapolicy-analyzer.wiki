@@ -7,12 +7,14 @@ File Access Policy Analyzer
 
 A graphical user interface (GUI) tool that assists with configuration and management of the File Access Policy Daemon (fapolicyd).
 
-The capability is organized into four main functional areas:
+The capabilities of this application support the following: 
 
 1. Editing rules, with validation and syntax highlighting
 2. Analyzing trust differences between what fapolicyd believes and what exists on disk
 3. Analyzing fapolicyd logs to understand fapolicyd runtime behavior
 4. Analyzing disk access by profiling application execution
+5. Editing the fapolicyd configuration with syntax validation
+6. Control of the fapolicyd daemon via DBUS signals
 
 In the remainder of this document we will refer to the File Access Policy Analyzer as the _analyzer_.
 
