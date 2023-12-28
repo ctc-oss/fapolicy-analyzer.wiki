@@ -572,4 +572,4 @@ Sample the log with `ausearch --start today -m fanotify`.
 
 ---
 
-v1.2.0
+v1.2.2
