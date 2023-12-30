@@ -1,6 +1,6 @@
 Welcome to the fapolicy-analyzer wiki!
 
-See [Getting started](Getting-Started) to get up and running.
+See the [Installation options](https://github.com/ctc-oss/fapolicy-analyzer#installation) to get up and running.
 
 See the [User Guide](User-Guide) for a detailed how-to on using the application.
 
