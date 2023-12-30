@@ -8,6 +8,6 @@ See the [Known Issues](Known-Issues) for a list of items that may impact user ex
 
 Open an [Issue](https://github.com/ctc-oss/fapolicy-analyzer/issues) to report a bug or request a feature.
 
-Start a [Discussions](https://github.com/ctc-oss/fapolicy-analyzer/discussions) for anything else.
+Start a [Discussion](https://github.com/ctc-oss/fapolicy-analyzer/discussions) for anything else.
 
-See the [Contributing](https://github.com/ctc-oss/fapolicy-analyzer/blob/master/CONTRIBUTING.md) guidelines to start contributing to the project. (todo #110)
+See the [Contributing Guide](https://github.com/ctc-oss/fapolicy-analyzer/blob/master/CONTRIBUTING.md) to start contributing to the project. (todo #110)
