@@ -569,7 +569,3 @@ Sample the log with `ausearch --start today -m fanotify`.
 - https://github.com/ctc-oss/fapolicy-analyzer
 - https://src.fedoraproject.org/rpms/fapolicy-analyzer
 - https://bodhi.fedoraproject.org/updates/?packages=fapolicy-analyzer
-
----
-
-v1.2.2
