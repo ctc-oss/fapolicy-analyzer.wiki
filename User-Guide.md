@@ -189,26 +189,18 @@ The GUI contains a text based rule editor that provides text highlighting and ru
 1. Deploy changes to disk and apply to fapolicyd
 2. Validate and lint the current editor content, without saving it
 3. Save the current editor content to the session, validates prior to saving
-4. Editor for text based rules, with syntax highlighting 
-5. Collapse / expand the Status Information tree that display messages from the rule parse
-6. File marker annotations allow manipulating file content from within the text editor
+4. Apply current rules to the active profiler session (requires saved rules and active profiling)
+5. Editor for text based rules, with syntax highlighting 
+6. Collapse / expand the Status Information tree that display messages from the rule parse
+7. File marker annotations allow manipulating file content from within the text editor
 
-## Rule Viewer
+## Deployment of rules to active profiling session
 
-The tree view of rules bridges some gaps in rendering of rules within the text editor.  The ability to provide the flattened rule id and perform mouse operations on specific rules is currently limited to this view.
+When the profiler is active the double-right-arrow toolbar button will be available to apply rules to the profiling session
+without requiring a restart. This is convenient when diagnosing an issue and trying different rulesets without restarting.
 
-![rules-viewer](images/rules-viewer.png)
-
-### Available User Interactions
-1. Deploy changes to disk and apply to fapolicyd
-2. Validate and lint the current editor content, without saving it
-3. Save the current editor content to the session, validates prior to saving
-4. Search field to search for rules based on text content
-5. Collapse / expand the rules tree at the file level
-6. File marker annotations
-7. Collapse / expand the Status Information tree that display messages from the rule parse
-
-This view is currently read-only.
+In the future this feature will be paired with a dynamic analysis log to allow a complete view of rule execution while
+running and manipulating the ruleset.
 
 ## Flattening of rules.d
 
@@ -264,6 +256,23 @@ deny perm=execute all : all
 A root marker is required, if not specified it will be inserted by the application using a default file name.  
 So if all markers were to be removed, the content in the editor would be saved under `/etc/fapolicyd/rules.d/00-analyzer.rules`.
 
+
+## Rule Viewer
+
+The tree view of rules bridges some gaps in rendering of rules within the text editor.  The ability to provide the flattened rule id and perform mouse operations on specific rules is currently limited to this view.
+
+![rules-viewer](images/rules-viewer.png)
+
+### Available User Interactions
+1. Deploy changes to disk and apply to fapolicyd
+2. Validate and lint the current editor content, without saving it
+3. Save the current editor content to the session, validates prior to saving
+4. Search field to search for rules based on text content
+5. Collapse / expand the rules tree at the file level
+6. File marker annotations
+7. Collapse / expand the Status Information tree that display messages from the rule parse
+
+This view is currently considered experimental, and is read-only.
 
 
 ---
