@@ -113,12 +113,18 @@ The status of the daemon will be shown in the status bar at the bottom of the ap
 
 ## System Trust
 
-The term "system trust" refers to an immutable list of trusted files sourced from the RPM database on the host machine. This trust is updated when fapolicyd starts or receives a reload signal,
-at which time the RPM database is parsed and filtered, and applicable entries are used to populate the fapolicyd trust store.
+The term "system trust" refers to a list of trusted files sourced from the RPM database on the host machine. This trust 
+is updated when fapolicyd starts or receives a reload signal, at which time the RPM database is parsed and filtered, and
+applicable entries are used to populate the fapolicyd trust store. These trust entries are immutable once created,
+though the filtering process is configurable which allows the list to be customized at reload time. The filter can be
+configured in fapolicy-analyzer using the Trust Filter editor, which is discussed in a later section.
 
-When the analyzer is started the fapolicyd trust store is parsed and file locations on disk are checked against the expected size and sha256 hashes to determine trusted/untrusted status. The trust administration view highlights the untrusted files in red while trusted are in green.
+When the analyzer is started the fapolicyd trust store is parsed and file locations on disk are checked against the
+expected size and sha256 hashes to determine trusted/untrusted status. The trust administration view highlights the
+untrusted files in red while trusted are in green.
 
-The intent here is to clearly indicate the trusted/untrusted status of the file on disk. Untrusted status in the system trust view indicates that the file on disk has changed from what was installed from the RPM.
+The intent here is to clearly indicate the trusted/untrusted status of the file on disk. Untrusted status in the system
+trust view indicates that the file on disk has changed from what was installed from the RPM.
 
 ![system-trust](images/trust-system.png)
 
@@ -138,6 +144,27 @@ The intent here is to clearly indicate the trusted/untrusted status of the file 
 After adding trust entries the deployment options on the toolbar become active.  See the Deployment section for more details.
 
 From this view you are able to resolve trust issues by adding files with discrepancies to the ancillary trust.
+
+### Trust Filter
+
+The trust filtering configuration specifies an allow or exclude list of files from the RPM database. This list is
+referenced by fapolicyd when it reloads trust, and is the only way to manipulate the contents of the system trust store.
+
+Valid lines starts with character '+', '-', or '#' for comments. The rest of the line contains a path specification.
+Space can be used as indentation to add more specific filters to the previous one. Note, that only one space is required
+for one level of an indent. If there are multiple specifications on the same indentation level they extend the previous
+line with lower indentation, usually a directory. The path may be specified using the glob pattern. A directory
+specification has to end with a slash ‘/’.
+
+Files are explicitly classified as included(+) or excluded(-), or implicitly classified through their parent entry. The
+default rule is to exclude for any files that cannot be classified.
+
+![Trust Filter editor](images/trust-filter.png)
+
+### Available User Interactions
+1. Validate and Deploy changes to disk and apply to fapolicyd
+2. Edit config text, with syntax highlighting
+3. Display messages from the configuration validation
 
 ## Ancillary Trust
 
