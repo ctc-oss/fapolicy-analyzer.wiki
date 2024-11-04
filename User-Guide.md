@@ -611,6 +611,20 @@ cat /etc/audit/audit.rules
 
 Sample the log with `ausearch --start today -m fanotify`.
 
+---
+
+# Command Line Interface (CLI)
+
+Some of the analysis tool described in this guide are also available through a command line interface, installable from the fapolicy-analyzer-cli package.
+
+The tools available include
+- fapolicy-trust - Initialize, analyze, and modify the fapolicyd trust database
+- fapolicy-rules - Validate, lint, and compile fapolicyd rulesets.
+- fapolicy-profiler - Capture the file access log by running an application with fapolicyd in debug mode.
+
+Consult the man page for each of these tools for more detailed information.
+
+---
 
 # Useful Links
 - https://github.com/ctc-oss/fapolicy-analyzer
