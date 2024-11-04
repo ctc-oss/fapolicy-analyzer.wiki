@@ -444,6 +444,17 @@ This feature will be enabled in RHEL 8/9 as it the required kernel patch becomes
 
 ---
 
+# Cache Performance View
+
+The Cache Performance View displays runtime statistics for the fapolicyd cache. These statistics can provide insight into how the current configuration and ruleset are performing together.
+
+TODO;; image
+
+### Available User Interactions
+TODO;; interactions (limited, read only view)
+
+---
+
 # Deployment
 
 ## What happens during deployment
