@@ -448,10 +448,10 @@ This feature will be enabled in RHEL 8/9 as it the required kernel patch becomes
 
 The Cache Performance View displays runtime statistics for the fapolicyd cache. These statistics can provide insight into how the current configuration and ruleset are performing together.
 
-TODO;; image
+![cache-view](images/cache-view.png)
 
 ### Available User Interactions
-TODO;; interactions (limited, read only view)
+1. Flush the fapolicyd object cache
 
 ---
 
