@@ -618,9 +618,9 @@ Sample the log with `ausearch --start today -m fanotify`.
 Some of the analysis tool described in this guide are also available through a command line interface, installable from the fapolicy-analyzer-cli package.
 
 The tools available include
-- fapolicy-trust - Initialize, analyze, and modify the fapolicyd trust database
-- fapolicy-rules - Validate, lint, and compile fapolicyd rulesets.
-- fapolicy-profiler - Capture the file access log by running an application with fapolicyd in debug mode.
+- fapolicy-analyzer-cli-trust - Initialize, analyze, and modify the fapolicyd trust database
+- fapolicy-analyzer-cli-rules - Validate, lint, and compile fapolicyd rulesets.
+- fapolicy-analyzer-cli-profiler - Capture the file access log by running an application with fapolicyd in debug mode.
 
 Consult the man page for each of these tools for more detailed information.
 
