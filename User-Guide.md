@@ -37,7 +37,9 @@ In the remainder of this document we will refer to the File Access Policy Analyz
 
 # Installation
 
-The analyzer is currently available for Fedora EPEL 8, EPEL 9, and Fedora 37 or later, including Rawhide.
+The analyzer is currently available for Fedora EPEL 8, EPEL 9, EPEL 10, and Fedora 37 or later, including Rawhide.
+
+The version of the analyzer available on each platform evolves with the [Fedora release cycle](https://docs.fedoraproject.org/en-US/releases/lifecycle/).
 
 ```sh
 dnf install fapolicy-analyzer
